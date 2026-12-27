@@ -45,8 +45,11 @@
 ## 访问地址
 
 - 主域名（自定义域名）：https://splash.cc.cd
+- 备用自定义域名：https://www.splash.cc.cd（已在 Cloudflare Pages 绑定）
 - Cloudflare Pages 默认域名：https://splash-5hf.pages.dev（仍可访问，canonical / sitemap 已指向主域名）
-- DNS 解析：在 DNSHE 面板为 `splash.cc.cd` 添加 CNAME 记录指向 `splash-5hf.pages.dev`
+- DNS 解析（DNSHE 面板）：
+  - 根域名 `@`：添加 CNAME 记录指向 `splash-5hf.pages.dev`（不要用 A 记录，否则 Cloudflare 无法签发证书）
+  - `www`：添加 CNAME 记录指向 `splash-5hf.pages.dev`
 - 直链文件：`https://splash.cc.cd/files/<文件名>.zip`
 
 ## 已上线文件（site/files/）
