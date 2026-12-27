@@ -65,7 +65,7 @@
 | 究极绿宝石5.5.zip | ultimate-emerald-5.5.zip | 10.99 MB |
 | 漆黑的魅影5.0EX+BW-官译.zip | pitchblack-5.0ex-bw.zip | 7.79 MB |
 | 漆黑的魅影5.0EX+DP-官译.zip | pitchblack-5.0ex-dp.zip | 7.79 MB |
-| 圣灰(汉化版).zip | sacred-ash-cn.zip | 5.78 MB |
+| 圣灰(汉化版).zip | sacred-ash-cn.zip | 5.79 MB |
 | 天空之火(汉化版).zip | sky-fire-cn.zip | 18.33 MB |
 | 盖亚(汉化版).zip | gaia-cn.zip | 16.33 MB |
 | 紫光(汉化版).zip | ziguang-cn.zip | 13.28 MB |
