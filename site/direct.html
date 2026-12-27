@@ -361,6 +361,12 @@ a:hover{text-decoration:underline}
       if (e.key === 'Escape'){ input.value = ''; apply(); input.blur(); }
     });
   }
+  /* 支持从首页搜索跳转：direct?q=关键词 自动填入并筛选 */
+  try {
+    var q0 = new URLSearchParams(location.search).get('q');
+    if (q0 && input){ input.value = q0; }
+  } catch (e) {}
+  apply();
 })();
 </script>
 

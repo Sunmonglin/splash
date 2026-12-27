@@ -324,6 +324,20 @@ img{max-width:100%}
 .direct-panel .btn-dl{white-space:nowrap;padding:7px 14px;font-size:12px}
 .direct-note{padding:11px 18px;border-top:1px dashed #f3d2cc;font-size:11.5px;color:#876868;line-height:1.7}
 .search-empty{padding:26px 18px;text-align:center;border:1px dashed var(--line2);background:#fff1ed;color:#4f3434;font-size:13px;line-height:1.9;margin-top:6px}
+.search-hits{margin-top:20px;border:2px solid var(--line);background:var(--panel);padding:14px 18px}
+.search-hits[hidden]{display:none}
+.search-hits-h{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:4px;font-size:12.5px;color:#4f3434}
+.search-hits-h b{color:var(--gold)}
+.search-hits-h a{color:var(--gold);text-decoration:none;white-space:nowrap}
+.search-hits-h a:hover{text-decoration:underline}
+.search-hit{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:12px 0;border-top:1px dashed #f0c8c1}
+.search-hit-info{flex:1 1 240px;min-width:0}
+.search-hit-info b{display:block;font-size:14px;color:var(--cream);letter-spacing:.01em}
+.search-hit-info b em{font-style:normal;font-size:10.5px;padding:1px 6px;margin-left:6px;vertical-align:2px;border:1px solid currentColor;white-space:nowrap}
+.search-hit-info b em.hack{color:var(--gold)}
+.search-hit-info b em.official{color:var(--green)}
+.search-hit-info small{display:block;margin-top:4px;font-size:11.5px;color:#7a5b5b;line-height:1.65}
+.search-hit-dl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 @media (max-width:520px){
   .dl-mask{padding:12px}
   .dl-modal{padding:22px 16px 16px}
@@ -603,6 +617,7 @@ img{max-width:100%}
       <div class="card-foot"><span class="dl">↓ 8.6 万</span><span>本站直链</span></div>
     </article>
   </div>
+  <div class="search-hits" id="searchHits" hidden></div>
   <div class="search-empty" id="searchEmpty" hidden></div>
 
 </section>
@@ -984,23 +999,134 @@ img{max-width:100%}
     });
   });
 
-  /* 搜索：实时筛选游戏库卡片、直链下载表与模拟器表 */
+  /* 搜索：实时筛选首页精选卡片、完整游戏库索引、直链下载表与模拟器表 */
   var input = $('.search input');
   var searchEmpty = $('#searchEmpty');
+  var searchHits = $('#searchHits');
   var directRows = $$('#direct tbody tr');
   var emuRows = $$('#emulator tbody tr');
   cards.forEach(function(c){ c._q = (c.textContent + ' GBA 宝可梦').toLowerCase(); });
   directRows.forEach(function(r){ r._q = r.textContent.toLowerCase(); });
   emuRows.forEach(function(r){ r._q = r.textContent.toLowerCase(); });
+
+  /* 完整游戏库索引（与「游戏库」页面 15 款作品保持同步），首页搜索也会覆盖未在首页精选展示的游戏 */
+  var LIB_INDEX = [
+    { name: '宝可梦：究极绿宝石 5.5', tag: '改版', cls: 'hack',
+      desc: '究极绿宝石改版 5.5 版本，内容量充足，适合喜欢挑战的玩家。',
+      q: '究极绿宝石 5.5 改版 5.5 版本',
+      files: [ { file: 'ultimate-emerald-5.5.zip', label: '5.5 版', size: '10.99 MB' } ] },
+    { name: '宝可梦：究极绿宝石（小智版）', tag: '改版', cls: 'hack',
+      desc: '以小智为主角的究极绿宝石改版，人气很高，适合喜欢动画剧情的玩家。',
+      q: '究极绿宝石 小智版 satoshi',
+      files: [ { file: 'ultimate-emerald-satoshi.zip', label: '小智版', size: '9.30 MB' } ] },
+    { name: '宝可梦：漆黑的魅影', tag: '改版', cls: 'hack',
+      desc: '经典 GBA 改版，提供 5.0EX+BW 与 5.0EX+DP 两个官译版本，可任选下载。',
+      q: '漆黑的魅影 5.0ex 5.0ex+bw 5.0ex+dp bw dp 官译',
+      files: [ { file: 'pitchblack-5.0ex-bw.zip', label: '5.0EX+BW 官译', size: '7.79 MB' },
+               { file: 'pitchblack-5.0ex-dp.zip', label: '5.0EX+DP 官译', size: '7.79 MB' } ] },
+    { name: '宝可梦：红宝石', tag: '正作', cls: 'official',
+      desc: 'GBA 第三世代作品，丰缘地区冒险的开端，本站提供 J 版（日文原版）。',
+      q: '红宝石 ruby 丰缘 j 版 日文原版',
+      files: [ { file: 'ruby-jp.zip', label: 'J 版', size: '4.92 MB' } ] },
+    { name: '宝可梦：蓝宝石', tag: '正作', cls: 'official',
+      desc: '与红宝石对应的版本，收录盖欧卡相关剧情，本站提供 J 版（日文原版）。',
+      q: '蓝宝石 sapphire 盖欧卡 丰缘 j 版 日文原版',
+      files: [ { file: 'sapphire-jp.zip', label: 'J 版', size: '4.91 MB' } ] },
+    { name: '宝可梦：绿宝石', tag: '正作', cls: 'official',
+      desc: '红蓝宝石的强化版，收录烈空坐与对战开拓区内容，本站提供官译版。',
+      q: '绿宝石 emerald 官译版 烈空坐 对战开拓区',
+      files: [ { file: 'emerald-cn.zip', label: '官译版', size: '6.80 MB' } ] },
+    { name: '宝可梦：火红', tag: '正作', cls: 'official',
+      desc: '初代红版的重制作品，收录七岛剧情，本站提供中文版。',
+      q: '火红 firered 中文版 七岛',
+      files: [ { file: 'firered-cn.zip', label: '中文版', size: '5.33 MB' } ] },
+    { name: '宝可梦：叶绿', tag: '正作', cls: 'official',
+      desc: '与火红同期发售的重制作品，本站提供中文版。',
+      q: '叶绿 leafgreen 中文版',
+      files: [ { file: 'leafgreen-cn.zip', label: '中文版', size: '5.33 MB' } ] },
+    { name: '宝可梦：圣灰（汉化版）', tag: '改版', cls: 'hack',
+      desc: '以动画剧情为主线的改版作品，本站提供汉化版。',
+      q: '圣灰 汉化版 sacred ash',
+      files: [ { file: 'sacred-ash-cn.zip', label: '汉化版', size: '5.78 MB' } ] },
+    { name: '宝可梦：天空之火（汉化版）', tag: '改版', cls: 'hack',
+      desc: '宝可梦 GBA 改版作品「天空之火」，本站提供汉化版。',
+      q: '天空之火 汉化版 sky fire',
+      files: [ { file: 'sky-fire-cn.zip', label: '汉化版', size: '18.33 MB' } ] },
+    { name: '宝可梦：盖亚（汉化版）', tag: '改版', cls: 'hack',
+      desc: '宝可梦 GBA 改版作品「盖亚」，本站提供汉化版。',
+      q: '盖亚 汉化版 gaia',
+      files: [ { file: 'gaia-cn.zip', label: '汉化版', size: '16.33 MB' } ] },
+    { name: '宝可梦：紫光（汉化版）', tag: '改版', cls: 'hack',
+      desc: '宝可梦 GBA 改版作品「紫光」，本站提供汉化版。',
+      q: '紫光 汉化版 ziguang',
+      files: [ { file: 'ziguang-cn.zip', label: '汉化版', size: '13.28 MB' } ] },
+    { name: '宝可梦：解放（汉化版）', tag: '改版', cls: 'hack',
+      desc: '宝可梦 GBA 改版作品「解放」，本站提供汉化版。',
+      q: '解放 汉化版 jiefang',
+      files: [ { file: 'jiefang-cn.zip', label: '汉化版', size: '18.58 MB' } ] },
+    { name: '宝可梦：釉色（汉化版）', tag: '改版', cls: 'hack',
+      desc: '宝可梦 GBA 改版作品「釉色」，本站提供汉化版。',
+      q: '釉色 汉化版 youse',
+      files: [ { file: 'youse-cn.zip', label: '汉化版', size: '7.96 MB' } ] },
+    { name: '宝可梦：水银', tag: '改版', cls: 'hack',
+      desc: '人气很高的 GBA 改版作品，本站现已提供汉化版下载。',
+      q: '水银 汉化版 silver',
+      files: [ { file: 'silver-cn.zip', label: '汉化版', size: '6.10 MB' } ] }
+  ];
+  LIB_INDEX.forEach(function(g){
+    g._q = (g.name + ' ' + g.tag + ' ' + g.desc + ' ' + (g.q || '') + ' gba 宝可梦 口袋妖怪').toLowerCase();
+  });
+  function normName(s){
+    return String(s || '').replace(/[（(][^）)]*[）)]/g, '').replace(/\s+/g, '').toLowerCase();
+  }
+  var cardNames = {};
+  cards.forEach(function(c){
+    var h3 = c.querySelector('h3');
+    if (h3){ cardNames[normName(h3.textContent)] = true; }
+  });
+  function escHtml(s){
+    return String(s).replace(/[&<>"']/g, function(ch){
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function renderHits(hits, raw){
+    if (!searchHits) return;
+    if (!hits.length){
+      searchHits.hidden = true;
+      searchHits.innerHTML = '';
+      return;
+    }
+    var libUrl = 'library?q=' + encodeURIComponent(raw);
+    var html = '<div class="search-hits-h"><span>游戏库全库匹配 · <b>' + hits.length +
+      '</b> 款与「' + escHtml(raw) + '」相关的游戏（首页精选未展示）</span>' +
+      '<a href="' + libUrl + '">在游戏库中查看 →</a></div>';
+    hits.forEach(function(g){
+      html += '<div class="search-hit"><div class="search-hit-info"><b>' + escHtml(g.name) +
+        '<em class="' + g.cls + '">' + escHtml(g.tag) + '</em></b><small>' + escHtml(g.desc) +
+        '</small></div><div class="search-hit-dl">';
+      g.files.forEach(function(f){
+        html += '<a class="btn btn-gold btn-dl btn-sm" href="/files/' + encodeURIComponent(f.file) +
+          '" download="' + escHtml(f.file) + '" title="' + escHtml(f.size) + '">下载 · ' + escHtml(f.label) + ' ↓</a>';
+      });
+      html += '<a class="btn btn-line btn-sm" href="' + libUrl + '">查看详情</a></div></div>';
+    });
+    searchHits.innerHTML = html;
+    searchHits.hidden = false;
+  }
   function runSearch(){
     var raw = input ? input.value.trim() : '';
     var q = raw.toLowerCase();
-    var counts = { card: 0, direct: 0, emu: 0 };
+    var counts = { card: 0, lib: 0, direct: 0, emu: 0 };
     cards.forEach(function(c){
       var ok = !q || c._q.indexOf(q) > -1;
       c.style.display = ok ? '' : 'none';
       if (ok && q){ counts.card++; }
     });
+    var hits = q ? LIB_INDEX.filter(function(g){
+      return !cardNames[normName(g.name)] && g._q.indexOf(q) > -1;
+    }) : [];
+    counts.lib = hits.length;
+    renderHits(hits, raw);
     directRows.forEach(function(r){
       var ok = !q || r._q.indexOf(q) > -1;
       r.style.display = ok ? '' : 'none';
@@ -1012,18 +1138,18 @@ img{max-width:100%}
       if (ok && q){ counts.emu++; }
     });
     if (searchEmpty){
-      if (q && counts.card === 0){
+      if (q && counts.card === 0 && counts.lib === 0){
         var other = counts.direct + counts.emu;
         searchEmpty.textContent = other > 0
-          ? '游戏库中没有与「' + raw + '」匹配的游戏，但下方直链下载 / 模拟器下载专区有 ' + other + ' 条相关资源 ↓'
-          : '没有找到与「' + raw + '」匹配的游戏或资源，换个关键词试试；全部 16 份游戏与 4 款模拟器可到「直链下载」页面查看。';
+          ? '首页精选游戏中没有与「' + raw + '」匹配的内容，但下方直链下载 / 模拟器下载专区有 ' + other + ' 条相关资源 ↓'
+          : '没有找到与「' + raw + '」匹配的游戏或资源，换个关键词试试；全部 15 款游戏与 20 份资源可到「游戏库」「直链下载」页面查看。';
         searchEmpty.hidden = false;
       } else {
         searchEmpty.hidden = true;
         searchEmpty.textContent = '';
       }
     }
-    return { raw: raw, total: counts.card + counts.direct + counts.emu, counts: counts };
+    return { raw: raw, total: counts.card + counts.lib + counts.direct + counts.emu, counts: counts };
   }
   if (input){
     input.setAttribute('autocomplete', 'off');
@@ -1033,10 +1159,12 @@ img{max-width:100%}
         var r = runSearch();
         if (!r.raw) return;
         if (r.total === 0){
-          say('没有找到与「' + r.raw + '」相关的游戏或资源，可到「直链下载」页面查看全部');
+          say('没有找到与「' + r.raw + '」相关的游戏或资源，可到「游戏库」或「直链下载」页面查看全部');
         } else {
           say('找到 ' + r.total + ' 个与「' + r.raw + '」相关的结果');
-          var target = r.counts.card > 0 ? $('#library') : (r.counts.direct > 0 ? $('#direct') : (r.counts.emu > 0 ? $('#emulator') : null));
+          var target = r.counts.card > 0 ? $('#library')
+            : (r.counts.lib > 0 && searchHits ? searchHits
+              : (r.counts.direct > 0 ? $('#direct') : (r.counts.emu > 0 ? $('#emulator') : null)));
           target && target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       } else if (e.key === 'Escape'){
