@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="水溅跃研究所隐私政策：本站收集哪些信息、Cookie 与托管服务日志说明。">
+<title>隐私政策 · 水溅跃研究所</title>
+<link rel="icon" type="image/png" href="/favicon.png" sizes="192x192">
+<style>
+:root{
+  --bg:#fff7f4; --panel:#ffffff; --panel2:#fff0ec; --line:#f1c8c1; --line2:#d99a90;
+  --purple:#d62828; --pink:#b91c1c; --gold:#c81e1e; --cream:#2b1414; --muted:#6b4d4d;
+  --green:#15803d; --cyan:#0369a1; --mono:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);min-height:100vh;
+  background-image:radial-gradient(rgba(214,40,40,.10) 1px,transparent 1px);background-size:26px 26px;
+  font:14.5px/1.9 "Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.hdr{position:sticky;top:0;z-index:60;background:rgba(255,248,245,.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:26px;height:70px;max-width:1100px;margin:0 auto;padding:0 24px}
+.brand{flex:none;display:block;line-height:0;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand img{height:46px;width:auto;image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(180,40,35,.22))}
+.nav{margin-left:auto;display:flex;gap:20px;font-size:13px}
+.nav a{color:#5f4141;text-decoration:none;padding:5px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--cream);border-color:var(--purple);text-decoration:none}
+.nav a.on{color:var(--cream);border-color:var(--gold)}
+.nav-toggle{display:none}
+.wrap{width:100%;max-width:920px;margin:0 auto;padding:30px 24px 56px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:12px;color:#7a5b5b;margin-bottom:16px}
+.crumb a{color:#5f4141}
+.crumb span:last-child{color:var(--gold)}
+.doc{position:relative;background:linear-gradient(180deg,#ffffff,#fff7f4);border:2px solid var(--line2);box-shadow:10px 10px 0 rgba(180,40,35,.22);padding:36px 40px 34px}
+.doc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pink)}
+.doc-kicker{font:10px/1 var(--mono);letter-spacing:.24em;color:var(--pink);font-weight:900}
+.doc h1{margin:12px 0 6px;font-size:clamp(24px,4.5vw,34px);line-height:1.3;letter-spacing:.02em;text-shadow:3px 3px 0 #f0c0b8}
+.doc-meta{margin:0 0 8px;font:11.5px var(--mono);color:#7a5b5b}
+.doc h2{display:flex;align-items:center;gap:10px;margin:30px 0 10px;font-size:18px;letter-spacing:.02em;color:var(--cream)}
+.doc h2::before{content:"";flex:none;width:10px;height:10px;background:var(--gold);box-shadow:10px 0 0 var(--purple),0 10px 0 var(--purple),10px 10px 0 #f1c8c1;margin-right:12px}
+.doc p{margin:8px 0;color:#3a2323}
+.doc ul,.doc ol{margin:8px 0;padding-left:22px;color:#3a2323}
+.doc li{margin:5px 0}
+.doc li::marker{color:var(--gold)}
+.doc strong{color:var(--cream)}
+.doc code{font:12.5px var(--mono);background:#fff1ed;border:1px solid var(--line2);color:var(--gold);padding:1px 6px;border-radius:2px;word-break:break-all}
+.doc a{word-break:break-all}
+.notice{margin:22px 0 6px;padding:13px 16px;border:1px dashed var(--line2);background:#fff1ed;color:#4f3434;font-size:12.5px;line-height:1.8}
+.notice b{color:var(--gold)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border:2px solid #2b1414;background:var(--purple);color:#ffffff;
+  font:900 13px/1.4 inherit;letter-spacing:.04em;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #7f1d1d;transition:transform .08s,box-shadow .08s,background .15s}
+.btn:hover{background:#ef4444;text-decoration:none}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #7f1d1d}
+.btn-gold{background:var(--gold);color:#ffffff}
+.btn-gold:hover{background:#dc2626}
+.btn-line{background:transparent;color:var(--cream);border-color:var(--line2)}
+.btn-line:hover{background:#ffe4df;border-color:var(--purple);color:#b91c1c}
+.qq-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0;padding:16px 18px;border:2px solid var(--line2);background:#fff1ed}
+.qq-card .q{width:44px;height:44px;flex:none;display:grid;place-items:center;background:var(--cyan);color:#ffffff;font:900 18px var(--mono)}
+.qq-card .info{flex:1;min-width:180px}
+.qq-card .info b{display:block;font-size:13px;color:#b91c1c}
+.qq-card .info span{display:block;font:700 20px/1.4 var(--mono);color:var(--gold);letter-spacing:.06em}
+.foot{border-top:2px solid var(--line);background:#fff0ec;margin-top:20px}
+.foot-in{max-width:1100px;margin:0 auto;padding:24px;display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;font-size:12px;color:#876868}
+.foot-nav{display:flex;gap:8px 18px;flex-wrap:wrap}
+.foot-nav a{color:#6b4d4d}
+.foot-nav a:hover{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);z-index:9999;background:var(--panel2);border:2px solid var(--purple);color:var(--cream);
+  font-size:13px;padding:11px 18px;box-shadow:6px 6px 0 rgba(180,40,35,.25);opacity:0;pointer-events:none;transition:.22s;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:720px){
+  .hdr-in{height:auto;padding:12px 16px;gap:10px;flex-wrap:wrap}
+  .brand img{height:36px}
+  .nav-toggle{display:inline-flex;align-items:center;gap:6px;margin-left:auto;background:#fff1ed;border:2px solid var(--line2);color:var(--cream);font-family:var(--mono);font-size:12px;line-height:1;letter-spacing:.06em;padding:8px 11px;cursor:pointer;box-shadow:3px 3px 0 #7f1d1d}
+  .nav-toggle:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #7f1d1d}
+  .nav-toggle .nt-arrow{display:inline-block;font-size:10px;color:var(--gold);transition:transform .2s ease}
+  .nav-toggle[aria-expanded="true"] .nt-arrow{transform:rotate(180deg)}
+  .nav{display:none;margin-left:0;gap:0;flex-wrap:wrap;font-size:13px;width:100%;border-top:2px solid var(--line);padding-top:2px}
+  .nav.open{display:flex}
+  .nav a{width:50%;padding:10px 4px;border-bottom:1px solid #f6d9d3;border-left:0}
+  .nav a:hover{border-color:transparent}
+  .nav a.on{border-bottom:2px solid var(--gold)}
+  .wrap{padding:20px 14px 40px}
+  .doc{padding:24px 18px 22px}
+  .doc h2{font-size:16.5px}
+  .foot-in{padding:20px 16px}
+}
+</style>
+<link rel="stylesheet" href="/consent.css">
+<link rel="canonical" href="https://splash.cc.cd/privacy">
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="./"><img src="/img/logo.webp" alt="水溅跃研究所 SPLASH INSTITUTE" width="360" height="128" decoding="async"></a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单"><span>菜单</span><span class="nt-arrow" aria-hidden="true">▼</span></button>
+    <nav class="nav" id="siteNav">
+      <a href="./">首页</a>
+      <a href="library">游戏库</a>
+      <a href="direct">直链下载</a>
+      <a href="./#emulator">模拟器</a>
+      <a href="community">社区</a>
+      <a href="download-guide">下载说明</a>
+      <a href="contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="./">首页</a><span>/</span><span>隐私政策</span></div>
+  <article class="doc">
+    <div class="doc-kicker">SPLASH INSTITUTE · DOCS</div>
+    <h1>隐私政策</h1>
+    <p class="doc-meta">最后更新：2026-12-26</p>
+    <p>水溅跃研究所（以下简称「本站」）重视您的隐私与个人信息保护。本政策将说明您访问本站时，我们会如何处理相关信息。请在使用本站前阅读并了解。</p>
+
+    <h2>一、我们不会主动收集的信息</h2>
+    <ul>
+      <li>本站为纯静态网站，<strong>没有注册、登录、评论、下单等功能</strong>，不会主动收集您的姓名、手机号、邮箱、身份证号、住址等个人身份信息；</li>
+      <li>本站不投放广告，也不接入广告联盟；仅使用百度统计了解网站访问量与资源下载点击情况（详见第三条）；</li>
+      <li>搜索框中的关键词仅在您的浏览器本地用于筛选页面内容，不会上传到本站服务器。</li>
+    </ul>
+
+    <h2>二、访问日志与基础设施服务商</h2>
+    <p>本站托管于 Cloudflare Pages，代码托管于 GitHub。您访问本站时，Cloudflare 等基础设施服务商可能依据其自身机制自动记录 IP 地址、浏览器类型、访问时间、请求的页面、设备信息等日志，用于安全防护、故障排查与流量统计。本站不单独收集或保存上述日志，服务商的信息处理行为适用其各自的隐私政策：</p>
+    <ul>
+      <li>Cloudflare 隐私政策：<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">https://www.cloudflare.com/privacypolicy/</a></li>
+      <li>GitHub 隐私声明：<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement</a></li>
+    </ul>
+
+    <h2>三、Cookie 与本地存储</h2>
+    <p>本站页面本身不写入用于识别、追踪您的 Cookie，也不会将您的搜索记录保存到服务器。您的浏览器可能会按照默认策略缓存静态资源以加快访问速度。如未来因功能需要启用 Cookie 或本地存储，我们会在本政策中更新说明。</p>
+    <p><strong>百度统计：</strong>本站使用百度统计（hm.baidu.com）了解网站访问量（PV / UV）、访问来源以及各下载按钮的点击次数。百度统计会在您的浏览器中运行统计脚本，并可能通过 Cookie 或类似技术记录您的 IP 地址、浏览器类型、访问时间、访问页面、来源页面与设备信息，用于生成汇总报表。本站只能查看汇总后的统计数据，不会将其用于识别您的个人身份，也不会出售或提供给其他第三方。百度统计对相关信息的处理适用百度公司的隐私政策（<a href="https://privacy.baidu.com/" target="_blank" rel="noopener">https://privacy.baidu.com/</a>）。</p>
+    <p>您可以通过浏览器设置禁用 Cookie 或使用无痕模式访问本站，这不会影响您正常浏览页面和使用下载功能。</p>
+
+    <h2>四、第三方链接与 QQ 群</h2>
+    <p>本站可能包含指向第三方网站或服务的链接（如模拟器官网、GitHub、网盘等），这些网站的信息处理适用其各自的隐私政策。本站的 QQ 交流群由腾讯 QQ 提供，入群及群内交流适用腾讯的相关规则与隐私政策。</p>
+
+    <h2>五、未成年人保护</h2>
+    <p>若您未满 14 周岁，请在监护人的陪同与指导下阅读本政策并使用本站。如监护人发现未成年人未经同意向第三方服务提供了个人信息，可通过下方方式联系我们协助处理。</p>
+
+    <h2>六、政策更新与联系我们</h2>
+    <p>本政策可能根据运营需要或法律法规变化适时更新，更新后在本页面公布即生效。如您对本政策有任何疑问、意见或投诉，请通过 <a href="contact">联系我们</a> 页面的 QQ 群（644898966）与我们沟通。</p>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>© 2026 水溅跃研究所 SPLASH INSTITUTE · 本站资源均收集于互联网，仅供学习交流，请于 24 小时内删除</span>
+    <nav class="foot-nav">
+      <a href="download-guide">下载说明</a>
+      <a href="report">失效举报</a>
+      <a href="submit">资源投稿</a>
+      <a href="contact">联系我们</a>
+      <a href="disclaimer">免责声明</a>
+      <a href="copyright">版权投诉</a>
+      <a href="terms">用户协议</a>
+      <a href="privacy">隐私政策</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  var toast = document.getElementById('toast'), timer = null;
+  function say(msg){
+    toast.textContent = msg; toast.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(function(){ toast.classList.remove('on'); }, 2200);
+  }
+  function copyText(t, label){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      say(ok ? '已复制' + label + '：' + t : label + '：' + t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ say('已复制' + label + '：' + t); }, fallback);
+    } else { fallback(); }
+  }
+  var btn = document.getElementById('copyQQ');
+  btn && btn.addEventListener('click', function(){ copyText('644898966', 'QQ 群号'); });
+})();
+</script>
+<script src="/consent.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script src="/menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="水溅跃研究所直链下载：全部宝可梦 GBA 游戏与模拟器的 zip 压缩包，免登录即点即下。">
+<title>直链下载 · 水溅跃研究所</title>
+<link rel="icon" type="image/png" href="/favicon.png" sizes="192x192">
+<style>
+:root{
+  --bg:#fff7f4; --panel:#ffffff; --panel2:#fff0ec; --line:#f1c8c1; --line2:#d99a90;
+  --purple:#d62828; --purple2:#ef4444; --pink:#b91c1c; --gold:#c81e1e; --cream:#2b1414; --muted:#6b4d4d;
+  --green:#15803d; --cyan:#0369a1; --mono:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--cream);min-height:100vh;
+  background-image:radial-gradient(rgba(214,40,40,.10) 1px,transparent 1px);background-size:26px 26px;
+  font:14.5px/1.9 "Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.hdr{position:sticky;top:0;z-index:60;background:rgba(255,248,245,.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:26px;height:70px;max-width:1100px;margin:0 auto;padding:0 24px}
+.brand{flex:none;display:block;line-height:0;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand img{height:46px;width:auto;image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(180,40,35,.22))}
+.nav{margin-left:auto;display:flex;gap:20px;font-size:13px}
+.nav a{color:#5f4141;text-decoration:none;padding:5px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--cream);border-color:var(--purple);text-decoration:none}
+.nav a.on{color:var(--cream);border-color:var(--gold)}
+.nav-toggle{display:none}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:30px 24px 56px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:12px;color:#7a5b5b;margin-bottom:16px}
+.crumb a{color:#5f4141}
+.crumb span:last-child{color:var(--gold)}
+.page-head{position:relative;margin-bottom:8px}
+.kicker{font:10px/1 var(--mono);letter-spacing:.24em;color:var(--pink);font-weight:900}
+.page-head h1{margin:14px 0 8px;font-size:clamp(26px,5vw,36px);line-height:1.25;letter-spacing:.02em;text-shadow:3px 3px 0 #f0c0b8;display:flex;align-items:center;gap:12px}
+.px{position:relative;flex:none;width:28px;height:28px;display:inline-block}
+.px::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;background:var(--gold);
+  box-shadow:14px 0 0 var(--purple),0 14px 0 var(--purple),14px 14px 0 #f1c8c1}
+.page-sub{margin:0;color:#6b4d4d;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border:2px solid #2b1414;background:var(--purple);color:#ffffff;
+  font-family:inherit;font-weight:900;font-size:13px;letter-spacing:.04em;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #7f1d1d;transition:transform .08s,box-shadow .08s,background .15s}
+.btn:hover{background:var(--purple2);text-decoration:none}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #7f1d1d}
+.btn-gold{background:var(--gold);color:#ffffff}
+.btn-gold:hover{background:#dc2626}
+.foot{border-top:2px solid var(--line);background:#fff0ec;margin-top:20px}
+.foot-in{max-width:1100px;margin:0 auto;padding:24px;display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;font-size:12px;color:#876868}
+.foot-nav{display:flex;gap:8px 18px;flex-wrap:wrap}
+.foot-nav a{color:#6b4d4d}
+.foot-nav a:hover{color:var(--gold)}
+@media (max-width:720px){
+  .px{width:22px;height:22px}
+  .px::before{width:11px;height:11px;box-shadow:11px 0 0 var(--purple),0 11px 0 var(--purple),11px 11px 0 #f1c8c1}
+  .hdr-in{height:auto;padding:12px 16px;gap:10px;flex-wrap:wrap}
+  .brand img{height:36px}
+  .nav-toggle{display:inline-flex;align-items:center;gap:6px;margin-left:auto;background:#fff1ed;border:2px solid var(--line2);color:var(--cream);font-family:var(--mono);font-size:12px;line-height:1;letter-spacing:.06em;padding:8px 11px;cursor:pointer;box-shadow:3px 3px 0 #7f1d1d}
+  .nav-toggle:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #7f1d1d}
+  .nav-toggle .nt-arrow{display:inline-block;font-size:10px;color:var(--gold);transition:transform .2s ease}
+  .nav-toggle[aria-expanded="true"] .nt-arrow{transform:rotate(180deg)}
+  .nav{display:none;margin-left:0;gap:0;flex-wrap:wrap;font-size:13px;width:100%;border-top:2px solid var(--line);padding-top:2px}
+  .nav.open{display:flex}
+  .nav a{width:50%;padding:10px 4px;border-bottom:1px solid #f6d9d3;border-left:0}
+  .nav a:hover{border-color:transparent}
+  .nav a.on{border-bottom:2px solid var(--gold)}
+  .wrap{padding:20px 14px 40px}
+  .foot-in{padding:20px 16px}
+}
+
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;margin:22px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{cursor:pointer;background:#fff1ed;border:2px solid var(--line);color:#5f4141;font-family:inherit;font-size:12px;line-height:1;padding:10px 14px;transition:.12s;letter-spacing:.03em}
+.tab em{font-style:normal;font-family:var(--mono);font-size:10.5px;color:#876868;margin-left:3px}
+.tab:hover{color:var(--cream);border-color:var(--line2)}
+.tab.on{background:var(--purple);border-color:var(--purple);color:#ffffff;font-weight:900;box-shadow:3px 3px 0 #7f1d1d}
+.tab.on em{color:#ffe4df}
+.search{display:flex;align-items:center;gap:8px;width:min(300px,100%);background:#ffffff;border:2px solid var(--line);padding:8px 10px;transition:.15s}
+.search:focus-within{border-color:var(--purple);box-shadow:0 0 0 3px rgba(214,40,40,.14)}
+.search span{color:var(--purple2);font-size:15px;line-height:1}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--cream);font-family:inherit;font-size:13px;line-height:1.4}
+.search input::placeholder{color:#876868}
+.panel{background:var(--panel);border:2px solid var(--line);min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 20px;border-bottom:2px solid var(--line)}
+.panel-head h3{margin:0;font-size:16.5px;display:flex;align-items:center;gap:9px}
+.dot{width:8px;height:8px;background:var(--green);display:inline-block;box-shadow:0 0 12px var(--green)}
+.panel-head .hint{font-size:11.5px;color:#6b4d4d}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font:10.5px var(--mono);letter-spacing:.14em;color:#876868;padding:11px 14px;border-bottom:1px solid #f3d2cc;white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid #f6d9d3;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover{background:#fff4f1}
+.tbl .nm{display:block;color:var(--cream);font-weight:700}
+.tbl .ver{display:block;font:10.5px var(--mono);color:#876868;margin-top:2px;word-break:break-all}
+.tbl .size{font:12px var(--mono);color:#3a2323;white-space:nowrap}
+.s{display:inline-block;font-size:10px;line-height:1;padding:4px 6px;border:1px solid #e9b9b0;color:#5f4141;background:#fff1ed;white-space:nowrap}
+.s.game{color:#15803d;border-color:#86c99a}
+.s.emu{color:#0369a1;border-color:#93c5e8}
+.col-note{color:#4f3434;font-size:12.5px;line-height:1.7}
+.tbl .time{font:11.5px var(--mono);color:#3a2323;white-space:nowrap}
+.btn-dl{white-space:nowrap;padding:7px 14px;font-size:12px}
+.note{margin:22px 0 0;padding:12px 16px;border:1px dashed var(--line2);background:#fff1ed;font-size:12.5px;color:#6b4d4d;line-height:1.9}
+.empty{margin-top:14px;padding:30px 18px;text-align:center;border:1px dashed var(--line2);background:#fff1ed;color:#4f3434;font-size:13px}
+@media (max-width:720px){
+  .tbl th,.tbl td{padding:10px 10px}
+  .col-cat,.col-note{display:none}
+  .search{width:100%}
+  .tools{margin:16px 0 18px}
+}
+</style>
+<link rel="stylesheet" href="/consent.css">
+<link rel="canonical" href="https://splash.cc.cd/direct">
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="./"><img src="/img/logo.webp" alt="水溅跃研究所 SPLASH INSTITUTE" width="360" height="128" decoding="async"></a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单"><span>菜单</span><span class="nt-arrow" aria-hidden="true">▼</span></button>
+    <nav class="nav" id="siteNav">
+      <a href="./">首页</a>
+      <a href="library">游戏库</a>
+      <a href="direct" class="on">直链下载</a>
+      <a href="./#emulator">模拟器</a>
+      <a href="community">社区</a>
+      <a href="download-guide">下载说明</a>
+      <a href="contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="./">首页</a><span>/</span><span>直链下载</span></div>
+
+  <section class="page-head">
+    <div class="kicker">DIRECT DOWNLOAD · 直链下载</div>
+    <h1><i class="px"></i>直链下载</h1>
+    <p class="page-sub">本站直链 · 免登录 · 即点即下 · 共 20 个 zip 压缩包（游戏资源 16 份 + 模拟器 4 份）</p>
+  </section>
+
+  <div class="tools">
+    <div class="tabs" id="tabs">
+      <button type="button" class="tab on" data-cat="all">全部 <em>20</em></button>
+      <button type="button" class="tab" data-cat="game">游戏资源 <em>16</em></button>
+      <button type="button" class="tab" data-cat="emu">模拟器 <em>4</em></button>
+    </div>
+    <label class="search"><span>⌕</span><input type="text" id="dlSearch" placeholder="搜索资源名称 / 文件名…" autocomplete="off" aria-label="搜索直链资源"></label>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3><i class="dot"></i>全部直链文件</h3>
+      <span class="hint">按名称 / 文件名实时筛选 · 点击「下载 ↓」即可保存到本地</span>
+    </div>
+    <div class="tbl-scroll">
+      <table class="tbl">
+        <thead>
+          <tr><th>资源名称</th><th class="col-cat">分类</th><th>压缩包大小</th><th class="col-note">上传日期</th><th>下载</th></tr>
+        </thead>
+        <tbody id="dlBody">
+        <tr data-cat="game" data-q="宝可梦：究极绿宝石 5.5 ultimate-emerald-5.5.zip 游戏 gba 改版 · 究极绿宝石 5.5 宝可梦 gba zip">
+          <td><span class="nm">宝可梦：究极绿宝石 5.5</span><span class="ver">ultimate-emerald-5.5.zip</span></td>
+          <td class="col-cat"><span class="s game">游戏</span></td>
+          <td class="size">10.99 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/ultimate-emerald-5.5.zip" download="ultimate-emerald-5.5.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="game" data-q="宝可梦：究极绿宝石（小智版） ultimate-emerald-satoshi.zip 游戏 gba 改版 · 小智版 宝可梦 gba zip">
+          <td><span class="nm">宝可梦：究极绿宝石（小智版）</span><span class="ver">ultimate-emerald-satoshi.zip</span></td>
+          <td class="col-cat"><span class="s game">游戏</span></td>
+          <td class="size">9.30 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/ultimate-emerald-satoshi.zip" download="ultimate-emerald-satoshi.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="game" data-q="宝可梦：漆黑的魅影 5.0ex+bw（官译） pitchblack-5.0ex-bw.zip 游戏 gba 改版 · 5.0ex+bw 官译 宝可梦 gba zip">
+          <td><span class="nm">宝可梦：漆黑的魅影 5.0EX+BW（官译）</span><span class="ver">pitchblack-5.0ex-bw.zip</span></td>
+          <td class="col-cat"><span class="s game">游戏</span></td>
+          <td class="size">7.79 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/pitchblack-5.0ex-bw.zip" download="pitchblack-5.0ex-bw.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="game" data-q="宝可梦：漆黑的魅影 5.0ex+dp（官译） pitchblack-5.0ex-dp.zip 游戏 gba 改版 · 5.0ex+dp 官译 宝可梦 gba zip">
+          <td><span class="nm">宝可梦：漆黑的魅影 5.0EX+DP（官译）</span><span class="ver">pitchblack-5.0ex-dp.zip</span></td>
+          <td class="col-cat"><span class="s game">游戏</span></td>
+          <td class="size">7.79 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/pitchblack-5.0ex-dp.zip" download="pitchblack-5.0ex-dp.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="game" data-q="宝可梦：绿宝石（官译版） emerald-cn.zip 游戏 gba 正作 · 官译版 宝可梦 gba zip">
+          <td><span class="nm">宝可梦：绿宝石（官译版）</span><span class="ver">emerald-cn.zip</span></td>
+          <td class="col-cat"><span class="s game">游戏</span></td>
+          <td class="size">6.80 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/emerald-cn.zip" download="emerald-cn.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="game" data-q="宝可梦：火红（中文版） firered-cn.zip 游戏 gba 正作 · 中文版 宝可梦 gba zip">
+          <td><span class="nm">宝可梦：火红（中文版）</span><span class="ver">firered-cn.zip</span></td>
+          <td class="col-cat"><span class="s game">游戏</span></td>
+          <td class="size">5.33 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/firered-cn.zip" download="firered-cn.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="game" data-q="宝可梦：叶绿（中文版） leafgreen-cn.zip 游戏 gba 正作 · 中文版 宝可梦 gba zip">
+          <td><span class="nm">宝可梦：叶绿（中文版）</span><span class="ver">leafgreen-cn.zip</span></td>
+          <td class="col-cat"><span class="s game">游戏</span></td>
+          <td class="size">5.33 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/leafgreen-cn.zip" download="leafgreen-cn.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="game" data-q="宝可梦：红宝石（j版） ruby-jp.zip 游戏 gba 正作 · j 版（日文原版） 宝可梦 gba zip">
+          <td><span class="nm">宝可梦：红宝石（J版）</span><span class="ver">ruby-jp.zip</span></td>
+          <td class="col-cat"><span class="s game">游戏</span></td>
+          <td class="size">4.92 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/ruby-jp.zip" download="ruby-jp.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="game" data-q="宝可梦：蓝宝石（j版） sapphire-jp.zip 游戏 gba 正作 · j 版（日文原版） 宝可梦 gba zip">
+          <td><span class="nm">宝可梦：蓝宝石（J版）</span><span class="ver">sapphire-jp.zip</span></td>
+          <td class="col-cat"><span class="s game">游戏</span></td>
+          <td class="size">4.91 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/sapphire-jp.zip" download="sapphire-jp.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="game" data-q="宝可梦：圣灰（汉化版） sacred-ash-cn.zip 游戏 gba 改版 · 汉化版 宝可梦 gba zip">
+          <td><span class="nm">宝可梦：圣灰（汉化版）</span><span class="ver">sacred-ash-cn.zip</span></td>
+          <td class="col-cat"><span class="s game">游戏</span></td>
+          <td class="size">5.78 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/sacred-ash-cn.zip" download="sacred-ash-cn.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="emu" data-q="mgba 模拟器（pc 端） mgba-0.11.0-win64.zip 模拟器 windows 64 位 · 解压后运行 mgba.exe 宝可梦 gba zip">
+          <td><span class="nm">mGBA 模拟器（PC 端）</span><span class="ver">mgba-0.11.0-win64.zip</span></td>
+          <td class="col-cat"><span class="s emu">模拟器</span></td>
+          <td class="size">21.56 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/mgba-0.11.0-win64.zip" download="mgba-0.11.0-win64.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="emu" data-q="vba-m 模拟器（pc 端） vba-m-pc.zip 模拟器 windows · 解压后运行 visualboyadvance-m.exe 宝可梦 gba zip">
+          <td><span class="nm">VBA-M 模拟器（PC 端）</span><span class="ver">vba-m-pc.zip</span></td>
+          <td class="col-cat"><span class="s emu">模拟器</span></td>
+          <td class="size">15.64 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/vba-m-pc.zip" download="vba-m-pc.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="emu" data-q="my boy! 模拟器（安卓端） myboy-android.zip 模拟器 android · 解压得到 .apk 安装包 宝可梦 gba zip">
+          <td><span class="nm">My Boy! 模拟器（安卓端）</span><span class="ver">myboy-android.zip</span></td>
+          <td class="col-cat"><span class="s emu">模拟器</span></td>
+          <td class="size">1.16 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/myboy-android.zip" download="myboy-android.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="emu" data-q="gba.emu 模拟器（安卓端） gba-emu-android.zip 模拟器 android · 解压得到 .apk 安装包 宝可梦 gba zip">
+          <td><span class="nm">GBA.emu 模拟器（安卓端）</span><span class="ver">gba-emu-android.zip</span></td>
+          <td class="col-cat"><span class="s emu">模拟器</span></td>
+          <td class="size">3.92 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/gba-emu-android.zip" download="gba-emu-android.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="game" data-q="宝可梦：天空之火（汉化版） sky-fire-cn.zip 游戏 gba 改版 · 汉化版 宝可梦 gba zip">
+          <td><span class="nm">宝可梦：天空之火（汉化版）</span><span class="ver">sky-fire-cn.zip</span></td>
+          <td class="col-cat"><span class="s game">游戏</span></td>
+          <td class="size">18.33 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/sky-fire-cn.zip" download="sky-fire-cn.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="game" data-q="宝可梦：盖亚（汉化版） gaia-cn.zip 游戏 gba 改版 · 汉化版 宝可梦 gba zip">
+          <td><span class="nm">宝可梦：盖亚（汉化版）</span><span class="ver">gaia-cn.zip</span></td>
+          <td class="col-cat"><span class="s game">游戏</span></td>
+          <td class="size">16.33 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/gaia-cn.zip" download="gaia-cn.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="game" data-q="宝可梦：紫光（汉化版） ziguang-cn.zip 游戏 gba 改版 · 汉化版 宝可梦 gba zip">
+          <td><span class="nm">宝可梦：紫光（汉化版）</span><span class="ver">ziguang-cn.zip</span></td>
+          <td class="col-cat"><span class="s game">游戏</span></td>
+          <td class="size">13.28 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/ziguang-cn.zip" download="ziguang-cn.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="game" data-q="宝可梦：解放（汉化版） jiefang-cn.zip 游戏 gba 改版 · 汉化版 宝可梦 gba zip">
+          <td><span class="nm">宝可梦：解放（汉化版）</span><span class="ver">jiefang-cn.zip</span></td>
+          <td class="col-cat"><span class="s game">游戏</span></td>
+          <td class="size">18.58 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/jiefang-cn.zip" download="jiefang-cn.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="game" data-q="宝可梦：釉色（汉化版） youse-cn.zip 游戏 gba 改版 · 汉化版 宝可梦 gba zip">
+          <td><span class="nm">宝可梦：釉色（汉化版）</span><span class="ver">youse-cn.zip</span></td>
+          <td class="col-cat"><span class="s game">游戏</span></td>
+          <td class="size">7.96 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/youse-cn.zip" download="youse-cn.zip">下载 ↓</a></td>
+        </tr>
+        <tr data-cat="game" data-q="宝可梦：水银（汉化版） silver-cn.zip 游戏 gba 改版 · 汉化版 宝可梦 gba zip">
+          <td><span class="nm">宝可梦：水银（汉化版）</span><span class="ver">silver-cn.zip</span></td>
+          <td class="col-cat"><span class="s game">游戏</span></td>
+          <td class="size">6.10 MB</td>
+          <td class="col-note"><span class="time">2026-12-26</span></td>
+          <td><a class="btn btn-gold btn-dl" href="/files/silver-cn.zip" download="silver-cn.zip">下载 ↓</a></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="empty" id="dlEmpty" hidden>没有找到匹配的资源，换个关键词或切换分类试试。</div>
+  </div>
+
+  <p class="note">提示：所有文件均为 zip 压缩包，均无解压密码。游戏资源解压后使用 GBA 模拟器打开 .gba 文件；PC 端模拟器解压后直接运行 .exe；安卓端模拟器解压得到 .apk 安装包。详细步骤见 <a href="download-guide">下载说明</a>；如遇链接失效，请到 <a href="report">失效举报</a> 页反馈或加 QQ 群 644898966。</p>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>© 2026 水溅跃研究所 SPLASH INSTITUTE · 本站资源均收集于互联网，仅供学习交流，请于 24 小时内删除</span>
+    <nav class="foot-nav">
+      <a href="direct">直链下载</a>
+      <a href="download-guide">下载说明</a>
+      <a href="report">失效举报</a>
+      <a href="submit">资源投稿</a>
+      <a href="contact">联系我们</a>
+      <a href="disclaimer">免责声明</a>
+      <a href="copyright">版权投诉</a>
+      <a href="terms">用户协议</a>
+      <a href="privacy">隐私政策</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#tabs .tab'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#dlBody tr'));
+  var input = document.getElementById('dlSearch');
+  var empty = document.getElementById('dlEmpty');
+  var curCat = 'all';
+  rows.forEach(function(r){ r._q = r.getAttribute('data-q') || r.textContent.toLowerCase(); });
+  function apply(){
+    var q = input ? input.value.trim().toLowerCase() : '';
+    var shown = 0;
+    rows.forEach(function(r){
+      var okCat = curCat === 'all' || r.getAttribute('data-cat') === curCat;
+      var okQ = !q || r._q.indexOf(q) > -1;
+      var ok = okCat && okQ;
+      r.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    if (empty) empty.hidden = shown !== 0;
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      curCat = t.getAttribute('data-cat');
+      apply();
+    });
+  });
+  if (input){
+    input.addEventListener('input', apply);
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Escape'){ input.value = ''; apply(); input.blur(); }
+    });
+  }
+})();
+</script>
+
+<script src="/consent.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script src="/menu.js" defer></script>
+</body>
+</html>

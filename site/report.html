@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="水溅跃研究所失效举报：下载链接无法访问、文件损坏或内容不符时如何反馈。">
+<title>失效举报 · 水溅跃研究所</title>
+<link rel="icon" type="image/png" href="/favicon.png" sizes="192x192">
+<style>
+:root{
+  --bg:#fff7f4; --panel:#ffffff; --panel2:#fff0ec; --line:#f1c8c1; --line2:#d99a90;
+  --purple:#d62828; --pink:#b91c1c; --gold:#c81e1e; --cream:#2b1414; --muted:#6b4d4d;
+  --green:#15803d; --cyan:#0369a1; --mono:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);min-height:100vh;
+  background-image:radial-gradient(rgba(214,40,40,.10) 1px,transparent 1px);background-size:26px 26px;
+  font:14.5px/1.9 "Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.hdr{position:sticky;top:0;z-index:60;background:rgba(255,248,245,.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:26px;height:70px;max-width:1100px;margin:0 auto;padding:0 24px}
+.brand{flex:none;display:block;line-height:0;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand img{height:46px;width:auto;image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(180,40,35,.22))}
+.nav{margin-left:auto;display:flex;gap:20px;font-size:13px}
+.nav a{color:#5f4141;text-decoration:none;padding:5px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--cream);border-color:var(--purple);text-decoration:none}
+.nav a.on{color:var(--cream);border-color:var(--gold)}
+.nav-toggle{display:none}
+.wrap{width:100%;max-width:920px;margin:0 auto;padding:30px 24px 56px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:12px;color:#7a5b5b;margin-bottom:16px}
+.crumb a{color:#5f4141}
+.crumb span:last-child{color:var(--gold)}
+.doc{position:relative;background:linear-gradient(180deg,#ffffff,#fff7f4);border:2px solid var(--line2);box-shadow:10px 10px 0 rgba(180,40,35,.22);padding:36px 40px 34px}
+.doc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pink)}
+.doc-kicker{font:10px/1 var(--mono);letter-spacing:.24em;color:var(--pink);font-weight:900}
+.doc h1{margin:12px 0 6px;font-size:clamp(24px,4.5vw,34px);line-height:1.3;letter-spacing:.02em;text-shadow:3px 3px 0 #f0c0b8}
+.doc-meta{margin:0 0 8px;font:11.5px var(--mono);color:#7a5b5b}
+.doc h2{display:flex;align-items:center;gap:10px;margin:30px 0 10px;font-size:18px;letter-spacing:.02em;color:var(--cream)}
+.doc h2::before{content:"";flex:none;width:10px;height:10px;background:var(--gold);box-shadow:10px 0 0 var(--purple),0 10px 0 var(--purple),10px 10px 0 #f1c8c1;margin-right:12px}
+.doc p{margin:8px 0;color:#3a2323}
+.doc ul,.doc ol{margin:8px 0;padding-left:22px;color:#3a2323}
+.doc li{margin:5px 0}
+.doc li::marker{color:var(--gold)}
+.doc strong{color:var(--cream)}
+.doc code{font:12.5px var(--mono);background:#fff1ed;border:1px solid var(--line2);color:var(--gold);padding:1px 6px;border-radius:2px;word-break:break-all}
+.doc a{word-break:break-all}
+.notice{margin:22px 0 6px;padding:13px 16px;border:1px dashed var(--line2);background:#fff1ed;color:#4f3434;font-size:12.5px;line-height:1.8}
+.notice b{color:var(--gold)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border:2px solid #2b1414;background:var(--purple);color:#ffffff;
+  font:900 13px/1.4 inherit;letter-spacing:.04em;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #7f1d1d;transition:transform .08s,box-shadow .08s,background .15s}
+.btn:hover{background:#ef4444;text-decoration:none}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #7f1d1d}
+.btn-gold{background:var(--gold);color:#ffffff}
+.btn-gold:hover{background:#dc2626}
+.btn-line{background:transparent;color:var(--cream);border-color:var(--line2)}
+.btn-line:hover{background:#ffe4df;border-color:var(--purple);color:#b91c1c}
+.qq-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0;padding:16px 18px;border:2px solid var(--line2);background:#fff1ed}
+.qq-card .q{width:44px;height:44px;flex:none;display:grid;place-items:center;background:var(--cyan);color:#ffffff;font:900 18px var(--mono)}
+.qq-card .info{flex:1;min-width:180px}
+.qq-card .info b{display:block;font-size:13px;color:#b91c1c}
+.qq-card .info span{display:block;font:700 20px/1.4 var(--mono);color:var(--gold);letter-spacing:.06em}
+.foot{border-top:2px solid var(--line);background:#fff0ec;margin-top:20px}
+.foot-in{max-width:1100px;margin:0 auto;padding:24px;display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;font-size:12px;color:#876868}
+.foot-nav{display:flex;gap:8px 18px;flex-wrap:wrap}
+.foot-nav a{color:#6b4d4d}
+.foot-nav a:hover{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);z-index:9999;background:var(--panel2);border:2px solid var(--purple);color:var(--cream);
+  font-size:13px;padding:11px 18px;box-shadow:6px 6px 0 rgba(180,40,35,.25);opacity:0;pointer-events:none;transition:.22s;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:720px){
+  .hdr-in{height:auto;padding:12px 16px;gap:10px;flex-wrap:wrap}
+  .brand img{height:36px}
+  .nav-toggle{display:inline-flex;align-items:center;gap:6px;margin-left:auto;background:#fff1ed;border:2px solid var(--line2);color:var(--cream);font-family:var(--mono);font-size:12px;line-height:1;letter-spacing:.06em;padding:8px 11px;cursor:pointer;box-shadow:3px 3px 0 #7f1d1d}
+  .nav-toggle:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #7f1d1d}
+  .nav-toggle .nt-arrow{display:inline-block;font-size:10px;color:var(--gold);transition:transform .2s ease}
+  .nav-toggle[aria-expanded="true"] .nt-arrow{transform:rotate(180deg)}
+  .nav{display:none;margin-left:0;gap:0;flex-wrap:wrap;font-size:13px;width:100%;border-top:2px solid var(--line);padding-top:2px}
+  .nav.open{display:flex}
+  .nav a{width:50%;padding:10px 4px;border-bottom:1px solid #f6d9d3;border-left:0}
+  .nav a:hover{border-color:transparent}
+  .nav a.on{border-bottom:2px solid var(--gold)}
+  .wrap{padding:20px 14px 40px}
+  .doc{padding:24px 18px 22px}
+  .doc h2{font-size:16.5px}
+  .foot-in{padding:20px 16px}
+}
+</style>
+<link rel="stylesheet" href="/consent.css">
+<link rel="canonical" href="https://splash.cc.cd/report">
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="./"><img src="/img/logo.webp" alt="水溅跃研究所 SPLASH INSTITUTE" width="360" height="128" decoding="async"></a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单"><span>菜单</span><span class="nt-arrow" aria-hidden="true">▼</span></button>
+    <nav class="nav" id="siteNav">
+      <a href="./">首页</a>
+      <a href="library">游戏库</a>
+      <a href="direct">直链下载</a>
+      <a href="./#emulator">模拟器</a>
+      <a href="community">社区</a>
+      <a href="download-guide">下载说明</a>
+      <a href="contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="./">首页</a><span>/</span><span>失效举报</span></div>
+  <article class="doc">
+    <div class="doc-kicker">SPLASH INSTITUTE · DOCS</div>
+    <h1>失效举报</h1>
+    <p class="doc-meta">最后更新：2026-12-26</p>
+    <p>如果你发现某个下载链接无法访问、文件损坏或内容与描述不符，欢迎通过以下方式反馈，我们会尽快核实处理。</p>
+
+    <h2>一、反馈方式</h2>
+        <div class="qq-card">
+      <span class="q">Q</span>
+      <span class="info"><b>QQ 交流群（推荐）</b><span>644898966</span></span>
+      <button type="button" class="btn btn-gold" id="copyQQ">点击复制 QQ 群号</button>
+    </div>
+    <p>也可以在 GitHub 仓库提交 Issue：<a href="https://github.com/Sunmonglin/splash/issues" target="_blank" rel="noopener">https://github.com/Sunmonglin/splash/issues</a></p>
+
+    <h2>二、反馈时请附上</h2>
+    <ul>
+      <li><strong>资源名称与版本</strong>，例如：宝可梦：究极绿宝石 5.5 / 漆黑的魅影 5.0EX+BW；</li>
+      <li><strong>下载入口</strong>：来自游戏库弹窗、首屏按钮还是直链下载专区；</li>
+      <li><strong>具体现象</strong>：如 404、下载中断、解压报错，最好附上截图或错误提示文字。</li>
+    </ul>
+
+    <h2>三、处理流程</h2>
+    <ol>
+      <li>收到反馈后，我们会在 QQ 群或 GitHub Issue 中回复确认；</li>
+      <li>核实链接与源文件，确认失效后重新上传或从列表中下架；</li>
+      <li>一般会在 24 小时内处理完毕（视具体情况可能稍有延迟）。</li>
+    </ol>
+
+    <div class="notice"><b>说明：</b>请在群内文明反馈，不要刷屏或重复提交同一问题。本站直链由 Cloudflare Pages 托管，如你所在网络访问 <code>*.pages.dev</code> 不稳定，可以尝试切换网络或稍后重试。</div>
+
+    <div class="actions">
+      <a class="btn btn-gold" href="./#direct">返回直链下载专区</a>
+      <a class="btn btn-line" href="contact">联系我们</a>
+    </div>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>© 2026 水溅跃研究所 SPLASH INSTITUTE · 本站资源均收集于互联网，仅供学习交流，请于 24 小时内删除</span>
+    <nav class="foot-nav">
+      <a href="download-guide">下载说明</a>
+      <a href="report">失效举报</a>
+      <a href="submit">资源投稿</a>
+      <a href="contact">联系我们</a>
+      <a href="disclaimer">免责声明</a>
+      <a href="copyright">版权投诉</a>
+      <a href="terms">用户协议</a>
+      <a href="privacy">隐私政策</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  var toast = document.getElementById('toast'), timer = null;
+  function say(msg){
+    toast.textContent = msg; toast.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(function(){ toast.classList.remove('on'); }, 2200);
+  }
+  function copyText(t, label){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      say(ok ? '已复制' + label + '：' + t : label + '：' + t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ say('已复制' + label + '：' + t); }, fallback);
+    } else { fallback(); }
+  }
+  var btn = document.getElementById('copyQQ');
+  btn && btn.addEventListener('click', function(){ copyText('644898966', 'QQ 群号'); });
+})();
+</script>
+<script src="/consent.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script src="/menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /leave
+Disallow: /leave.html
+
+Sitemap: https://splash.cc.cd/sitemap.xml

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="水溅跃研究所十二月资源更新：15 款宝可梦 GBA 作品、16 份游戏直链与 4 款模拟器上线。">
+<title>十二月资源更新：宝可梦 GBA 合集上线 · 水溅跃研究所</title>
+<link rel="icon" type="image/png" href="/favicon.png" sizes="192x192">
+<style>
+:root{
+  --bg:#fff7f4; --panel:#ffffff; --panel2:#fff0ec; --line:#f1c8c1; --line2:#d99a90;
+  --purple:#d62828; --purple2:#ef4444; --pink:#b91c1c; --gold:#c81e1e; --cream:#2b1414; --muted:#6b4d4d;
+  --green:#15803d; --cyan:#0369a1; --mono:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--cream);min-height:100vh;
+  background-image:radial-gradient(rgba(214,40,40,.10) 1px,transparent 1px);background-size:26px 26px;
+  font:14.5px/1.9 "Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.hdr{position:sticky;top:0;z-index:60;background:rgba(255,248,245,.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:26px;height:70px;max-width:1100px;margin:0 auto;padding:0 24px}
+.brand{flex:none;display:block;line-height:0;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand img{height:46px;width:auto;image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(180,40,35,.22))}
+.nav{margin-left:auto;display:flex;gap:20px;font-size:13px}
+.nav a{color:#5f4141;text-decoration:none;padding:5px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--cream);border-color:var(--purple);text-decoration:none}
+.nav a.on{color:var(--cream);border-color:var(--gold)}
+.nav-toggle{display:none}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:30px 24px 56px}
+.crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#7a5b5b;margin-bottom:16px}
+.crumb a{color:#5f4141}
+.crumb span:last-child{color:var(--gold)}
+.page-head{position:relative;margin-bottom:8px}
+.kicker{font:10px/1 var(--mono);letter-spacing:.24em;color:var(--pink);font-weight:900}
+.page-head h1{margin:14px 0 8px;font-size:clamp(26px,5vw,36px);line-height:1.25;letter-spacing:.02em;text-shadow:3px 3px 0 #f0c0b8;display:flex;align-items:center}
+.px{flex:none;width:14px;height:14px;background:var(--gold);display:inline-block;margin-right:26px;
+  box-shadow:14px 0 0 var(--purple),0 14px 0 var(--purple),14px 14px 0 #f1c8c1}
+.page-sub{margin:0;color:#6b4d4d;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border:2px solid #2b1414;background:var(--purple);color:#ffffff;
+  font-family:inherit;font-weight:900;font-size:13px;letter-spacing:.04em;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #7f1d1d;transition:transform .08s,box-shadow .08s,background .15s}
+.btn:hover{background:var(--purple2);text-decoration:none}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #7f1d1d}
+.btn-gold{background:var(--gold);color:#ffffff}
+.btn-gold:hover{background:#dc2626}
+.btn-line{background:transparent;color:var(--cream);border-color:var(--line2)}
+.btn-line:hover{background:#ffe4df;border-color:var(--purple);color:#b91c1c}
+.foot{border-top:2px solid var(--line);background:#fff0ec;margin-top:20px}
+.foot-in{max-width:1100px;margin:0 auto;padding:24px;display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;font-size:12px;color:#876868}
+.foot-nav{display:flex;gap:8px 18px;flex-wrap:wrap}
+.foot-nav a{color:#6b4d4d}
+.foot-nav a:hover{color:var(--gold)}
+@media (max-width:720px){
+  .hdr-in{height:auto;padding:12px 16px;gap:10px;flex-wrap:wrap}
+  .brand img{height:36px}
+  .nav-toggle{display:inline-flex;align-items:center;gap:6px;margin-left:auto;background:#fff1ed;border:2px solid var(--line2);color:var(--cream);font-family:var(--mono);font-size:12px;line-height:1;letter-spacing:.06em;padding:8px 11px;cursor:pointer;box-shadow:3px 3px 0 #7f1d1d}
+  .nav-toggle:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #7f1d1d}
+  .nav-toggle .nt-arrow{display:inline-block;font-size:10px;color:var(--gold);transition:transform .2s ease}
+  .nav-toggle[aria-expanded="true"] .nt-arrow{transform:rotate(180deg)}
+  .nav{display:none;margin-left:0;gap:0;flex-wrap:wrap;font-size:13px;width:100%;border-top:2px solid var(--line);padding-top:2px}
+  .nav.open{display:flex}
+  .nav a{width:50%;padding:10px 4px;border-bottom:1px solid #f6d9d3;border-left:0}
+  .nav a:hover{border-color:transparent}
+  .nav a.on{border-bottom:2px solid var(--gold)}
+  .wrap{padding:20px 14px 40px}
+  .foot-in{padding:20px 16px}
+}
+
+.article{position:relative;max-width:880px;margin:0 auto;background:linear-gradient(180deg,#ffffff,#fff7f4);border:2px solid var(--line2);box-shadow:10px 10px 0 rgba(180,40,35,.22);overflow:hidden}
+.article::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pink);z-index:3}
+.article-head{padding:26px 34px 18px}
+.article-tag{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.12em;padding:4px 8px;background:var(--green);color:#ffffff;margin-bottom:12px}
+.article-tag.purple{background:var(--purple);color:#ffffff}
+.article-tag.gold{background:var(--gold);color:#ffffff}
+.article h1{margin:0 0 10px;font-size:clamp(23px,4.2vw,32px);line-height:1.45;letter-spacing:.01em;text-shadow:3px 3px 0 #f0c0b8}
+.article-meta{display:flex;gap:6px 16px;flex-wrap:wrap;font:11.5px var(--mono);color:#7a5b5b}
+.article-hero{border-top:2px solid var(--line);border-bottom:2px solid var(--line);background:#ffe9e4}
+.article-hero img{display:block;width:100%;height:auto;aspect-ratio:16/6;object-fit:cover;image-rendering:pixelated}
+.article-body{padding:20px 34px 28px}
+.article-body p{margin:12px 0;color:#3a2323;font-size:14px;line-height:2}
+.article-body p a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.article-body h2{display:flex;align-items:center;gap:10px;margin:28px 0 8px;font-size:18px;color:var(--cream);letter-spacing:.01em}
+.article-body h2::before{content:"";flex:none;width:10px;height:10px;background:var(--gold);box-shadow:10px 0 0 var(--purple),0 10px 0 var(--purple),10px 10px 0 #f1c8c1;margin-right:12px}
+.article-body ul,.article-body ol{margin:8px 0;padding-left:22px;color:#3a2323}
+.article-body li{margin:6px 0;line-height:1.95}
+.article-body li::marker{color:var(--gold)}
+.article-body strong{color:var(--cream)}
+.article-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 34px 24px;border-top:1px dashed #f0c8c1}
+.article-foot .btn{padding:9px 14px;font-size:12.5px}
+.article-pager{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:720px){
+  .article-head{padding:20px 18px 14px}
+  .article-body{padding:14px 18px 20px}
+  .article-foot{padding:14px 18px 18px}
+  .article-hero img{aspect-ratio:16/8}
+}
+</style>
+<link rel="stylesheet" href="/consent.css">
+<link rel="canonical" href="https://splash.cc.cd/article-news">
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="./"><img src="/img/logo.webp" alt="水溅跃研究所 SPLASH INSTITUTE" width="360" height="128" decoding="async"></a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单"><span>菜单</span><span class="nt-arrow" aria-hidden="true">▼</span></button>
+    <nav class="nav" id="siteNav">
+      <a href="./">首页</a>
+      <a href="library">游戏库</a>
+      <a href="direct">直链下载</a>
+      <a href="./#emulator">模拟器</a>
+      <a href="community" class="on">社区</a>
+      <a href="download-guide">下载说明</a>
+      <a href="contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="./">首页</a><span>/</span><a href="community">玩家社区</a><span>/</span><span>十二月资源更新：宝可梦 GBA 合集上线</span></div>
+
+  <article class="article">
+    <div class="article-head">
+      <span class="article-tag gold">资讯</span>
+      <h1>十二月资源更新：宝可梦 GBA 合集上线</h1>
+      <div class="article-meta"><span>2026-12-01</span><span>0.9 万阅读</span><span>38 评论</span><span>作者：站长</span></div>
+    </div>
+    <div class="article-hero"><img src="/covers/community-news.webp" alt="十二月资源更新配图" width="480" height="270" decoding="async"></div>
+    <div class="article-body"><p>本期站点完成了一次较大的资源更新：红宝石、蓝宝石、绿宝石、火红、叶绿五款正作，以及究极绿宝石 5.5、究极绿宝石（小智版）、漆黑的魅影、圣灰（汉化版）、天空之火、盖亚、紫光、解放、釉色、水银等改版作品已整理上线，共 16 份游戏直链（15 款作品）。</p>
+
+        <h2>一、本期上线资源</h2>
+        <ul>
+          <li><strong>正作 5 款</strong>：红宝石（J 版）、蓝宝石（J 版）、绿宝石（官译版）、火红（中文版）、叶绿（中文版）。</li>
+          <li><strong>改版 / 汉化 10 款</strong>：究极绿宝石 5.5、究极绿宝石（小智版）、漆黑的魅影（5.0EX+BW / 5.0EX+DP 两个官译版本）、圣灰（汉化版）、天空之火（汉化版）、盖亚（汉化版）、紫光（汉化版）、解放（汉化版）、釉色（汉化版）、水银（汉化版）。</li>
+        </ul>
+        <p>所有 zip 压缩包均已完成大小与完整性校验，单文件均不超过 25 MB，可在 <a href="direct">直链下载</a> 专区或 <a href="library">游戏库</a> 页面直接点击下载。</p>
+
+        <h2>二、模拟器同步上线</h2>
+        <p>同时上线的还有 mGBA、VBA-M、My Boy!、GBA.emu 四款模拟器，PC 端与安卓端都可以直接使用：PC 端解压后运行 .exe，安卓端解压得到 .apk 安装包。还不会用的同学可以查看 <a href="download-guide">下载说明</a>。</p>
+
+        <h2>三、后续计划</h2>
+        <p>后续我们会继续补充更多改版与汉化资源，并逐步开放网盘通道。如果你有好的资源想分享，欢迎通过 <a href="submit">资源投稿</a> 页面联系我们；链接失效或资源有误可以在 QQ 群 644898966 反馈，也可以到 <a href="report">失效举报</a> 页面提交。</p>
+    </div>
+    <div class="article-foot">
+      <a class="btn btn-line" href="community">← 返回玩家社区</a>
+      <div class="article-pager"><a class="btn btn-line" href="article-review">← 上一篇：评《漆黑的魅影》</a></div>
+    </div>
+  </article>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>© 2026 水溅跃研究所 SPLASH INSTITUTE · 本站资源均收集于互联网，仅供学习交流，请于 24 小时内删除</span>
+    <nav class="foot-nav">
+      <a href="direct">直链下载</a>
+      <a href="download-guide">下载说明</a>
+      <a href="report">失效举报</a>
+      <a href="submit">资源投稿</a>
+      <a href="contact">联系我们</a>
+      <a href="disclaimer">免责声明</a>
+      <a href="copyright">版权投诉</a>
+      <a href="terms">用户协议</a>
+      <a href="privacy">隐私政策</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/consent.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script src="/menu.js" defer></script>
+</body>
+</html>

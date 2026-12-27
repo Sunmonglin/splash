@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="水溅跃研究所游戏库：全部宝可梦 GBA 游戏合集，支持按正作 / 改版筛选与关键词搜索，点击即可下载 zip 压缩包。">
+<title>游戏库 · 水溅跃研究所</title>
+<link rel="icon" type="image/png" href="/favicon.png" sizes="192x192">
+<style>
+:root{
+  --bg:#fff7f4; --panel:#ffffff; --panel2:#fff0ec; --line:#f1c8c1; --line2:#d99a90;
+  --purple:#d62828; --purple2:#ef4444; --pink:#b91c1c; --gold:#c81e1e; --cream:#2b1414; --muted:#6b4d4d;
+  --green:#15803d; --cyan:#0369a1; --mono:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);min-height:100vh;
+  background-image:radial-gradient(rgba(214,40,40,.10) 1px,transparent 1px);background-size:26px 26px;
+  font:14.5px/1.9 "Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.hdr{position:sticky;top:0;z-index:60;background:rgba(255,248,245,.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:26px;height:70px;max-width:1100px;margin:0 auto;padding:0 24px}
+.brand{flex:none;display:block;line-height:0;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand img{height:46px;width:auto;image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(180,40,35,.22))}
+.nav{margin-left:auto;display:flex;gap:20px;font-size:13px}
+.nav a{color:#5f4141;text-decoration:none;padding:5px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--cream);border-color:var(--purple);text-decoration:none}
+.nav a.on{color:var(--cream);border-color:var(--gold)}
+.nav-toggle{display:none}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:30px 24px 56px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:12px;color:#7a5b5b;margin-bottom:16px}
+.crumb a{color:#5f4141}
+.crumb span:last-child{color:var(--gold)}
+.lib-head{position:relative;margin-bottom:8px}
+.lib-kicker{font:10px/1 var(--mono);letter-spacing:.24em;color:var(--pink);font-weight:900}
+.lib-head h1{margin:14px 0 8px;font-size:clamp(26px,5vw,36px);line-height:1.25;letter-spacing:.02em;text-shadow:3px 3px 0 #f0c0b8;display:flex;align-items:center;gap:12px}
+.px{position:relative;flex:none;width:28px;height:28px;display:inline-block}
+.px::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;background:var(--gold);
+  box-shadow:14px 0 0 var(--purple),0 14px 0 var(--purple),14px 14px 0 #f1c8c1}
+.lib-sub{margin:0;color:#6b4d4d;font-size:13px}
+.lib-tools{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;margin:22px 0 22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{cursor:pointer;background:#fff1ed;border:2px solid var(--line);color:#5f4141;font-family:inherit;font-size:12px;line-height:1;padding:10px 14px;transition:.12s;letter-spacing:.03em}
+.tab em{font-style:normal;font-family:var(--mono);font-size:10.5px;color:#876868;margin-left:3px}
+.tab:hover{color:var(--cream);border-color:var(--line2)}
+.tab.on{background:var(--purple);border-color:var(--purple);color:#ffffff;font-weight:900;box-shadow:3px 3px 0 #7f1d1d}
+.tab.on em{color:#ffe4df}
+.lib-search{display:flex;align-items:center;gap:8px;width:min(280px,100%);background:#ffffff;border:2px solid var(--line);padding:8px 10px;transition:.15s}
+.lib-search:focus-within{border-color:var(--purple);box-shadow:0 0 0 3px rgba(214,40,40,.14)}
+.lib-search span{color:var(--purple2);font-size:15px;line-height:1}
+.lib-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--cream);font-family:inherit;font-size:13px;line-height:1.4}
+.lib-search input::placeholder{color:#876868}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.lib-card{display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--line);transition:transform .16s,border-color .16s,box-shadow .16s;min-width:0}
+.lib-card:hover{transform:translateY(-4px);border-color:var(--purple);box-shadow:8px 8px 0 rgba(214,40,40,.14)}
+.lib-cover{position:relative;overflow:hidden;border-bottom:2px solid var(--line);background:#ffe9e4}
+.lib-cover img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;image-rendering:pixelated}
+.lib-cover .score{position:absolute;top:8px;right:8px;z-index:2;background:var(--gold);color:#ffffff;font:900 11px/1 var(--mono);padding:4px 6px}
+.cat-tag{flex:none;display:inline-block;vertical-align:middle;background:#fff1ed;border:1px solid #d99a90;color:#b91c1c;font:10px/1 var(--mono);letter-spacing:.1em;padding:4px 6px}
+.cat-tag.hack{color:#b91c1c;border-color:#e7b6b0}
+.lib-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.lib-body h2{margin:0;font-size:16px;letter-spacing:.01em;line-height:1.4;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.lib-meta{margin:0;font-size:11.5px;color:#7a5b5b}
+.lib-desc{margin:0;font-size:12.5px;color:#4f3434;line-height:1.75}
+.lib-tags{display:flex;gap:6px;flex-wrap:wrap}
+.lib-tags span{font-size:10px;color:#b91c1c;border:1px solid #d99a90;padding:2px 7px;background:#fff1ed}
+.lib-files{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border:2px solid #2b1414;background:var(--purple);color:#ffffff;
+  font-family:inherit;font-weight:900;font-size:13px;letter-spacing:.04em;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #7f1d1d;transition:transform .08s,box-shadow .08s,background .15s}
+.btn:hover{background:var(--purple2);text-decoration:none}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #7f1d1d}
+.btn-gold{background:var(--gold);color:#ffffff}
+.btn-gold:hover{background:#dc2626}
+.dl-btn{width:100%;justify-content:space-between;padding:9px 13px;font-size:12.5px}
+.dl-btn small{font:700 11px var(--mono);opacity:.72;letter-spacing:0}
+.dl-toggle{cursor:pointer}
+.dl-toggle .arrow{display:inline-block;font-style:normal;transition:transform .2s ease}
+.dl-toggle[aria-expanded="true"] .arrow{transform:rotate(180deg)}
+.dl-sub{display:flex;flex-direction:column;gap:8px;padding:8px 0 0 10px;margin-left:2px;border-left:2px dashed var(--line2);animation:dlSubIn .18s ease-out}
+.dl-sub[hidden]{display:none}
+.dl-sub .dl-btn{padding:8px 12px;font-size:12px}
+@keyframes dlSubIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.soon{display:flex;align-items:center;justify-content:center;padding:9px 12px;border:1px dashed var(--line2);background:#fff1ed;color:#6b4d4d;font-size:12px}
+.lib-empty{margin-top:6px;padding:30px 18px;text-align:center;border:1px dashed var(--line2);background:#fff1ed;color:#4f3434;font-size:13px}
+.lib-note{margin:26px 0 0;padding:12px 16px;border:1px dashed var(--line2);background:#fff1ed;font-size:12.5px;color:#6b4d4d;line-height:1.9}
+.foot{border-top:2px solid var(--line);background:#fff0ec;margin-top:20px}
+.foot-in{max-width:1100px;margin:0 auto;padding:24px;display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;font-size:12px;color:#876868}
+.foot-nav{display:flex;gap:8px 18px;flex-wrap:wrap}
+.foot-nav a{color:#6b4d4d}
+.foot-nav a:hover{color:var(--gold)}
+@media (max-width:720px){
+  .px{width:22px;height:22px}
+  .px::before{width:11px;height:11px;box-shadow:11px 0 0 var(--purple),0 11px 0 var(--purple),11px 11px 0 #f1c8c1}
+  .hdr-in{height:auto;padding:12px 16px;gap:10px;flex-wrap:wrap}
+  .brand img{height:36px}
+  .nav-toggle{display:inline-flex;align-items:center;gap:6px;margin-left:auto;background:#fff1ed;border:2px solid var(--line2);color:var(--cream);font-family:var(--mono);font-size:12px;line-height:1;letter-spacing:.06em;padding:8px 11px;cursor:pointer;box-shadow:3px 3px 0 #7f1d1d}
+  .nav-toggle:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #7f1d1d}
+  .nav-toggle .nt-arrow{display:inline-block;font-size:10px;color:var(--gold);transition:transform .2s ease}
+  .nav-toggle[aria-expanded="true"] .nt-arrow{transform:rotate(180deg)}
+  .nav{display:none;margin-left:0;gap:0;flex-wrap:wrap;font-size:13px;width:100%;border-top:2px solid var(--line);padding-top:2px}
+  .nav.open{display:flex}
+  .nav a{width:50%;padding:10px 4px;border-bottom:1px solid #f6d9d3;border-left:0}
+  .nav a:hover{border-color:transparent}
+  .nav a.on{border-bottom:2px solid var(--gold)}
+  .wrap{padding:20px 14px 40px}
+  .lib-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .lib-tools{margin:16px 0 18px}
+  .lib-search{width:100%}
+  .foot-in{padding:20px 16px}
+}
+@media (max-width:420px){
+  .lib-grid{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="/consent.css">
+<link rel="canonical" href="https://splash.cc.cd/library">
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="./"><img src="/img/logo.webp" alt="水溅跃研究所 SPLASH INSTITUTE" width="360" height="128" decoding="async"></a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单"><span>菜单</span><span class="nt-arrow" aria-hidden="true">▼</span></button>
+    <nav class="nav" id="siteNav">
+      <a href="./">首页</a>
+      <a href="library" class="on">游戏库</a>
+      <a href="direct">直链下载</a>
+      <a href="./#emulator">模拟器</a>
+      <a href="community">社区</a>
+      <a href="download-guide">下载说明</a>
+      <a href="contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="./">首页</a><span>/</span><span>游戏库</span></div>
+
+  <section class="lib-head">
+    <div class="lib-kicker">GAME LIBRARY · 全部游戏</div>
+    <h1><i class="px"></i>游戏库</h1>
+    <p class="lib-sub">共收录 15 款宝可梦 GBA 作品 · 16 份直链资源 · 点击「下载」即可保存（均为 zip 压缩包）</p>
+  </section>
+
+  <div class="lib-tools">
+    <div class="tabs" id="tabs" role="tablist" aria-label="按类型筛选">
+      <button type="button" class="tab on" data-cat="all">全部 <em>15</em></button>
+      <button type="button" class="tab" data-cat="official">正作 <em>5</em></button>
+      <button type="button" class="tab" data-cat="hack">改版 / 汉化 <em>10</em></button>
+    </div>
+    <label class="lib-search"><span>⌕</span><input type="text" id="libSearch" placeholder="搜索游戏名称…" autocomplete="off" aria-label="搜索游戏"></label>
+  </div>
+
+  <div class="lib-grid" id="libGrid">
+    <article class="lib-card" data-cat="hack" data-q="宝可梦：究极绿宝石 5.5 改版 究极绿宝石 5.5 gba 宝可梦">
+      <div class="lib-cover"><img src="/covers/ultimate-emerald-5.5.webp" alt="宝可梦：究极绿宝石 5.5 封面" loading="lazy" width="800" height="500" decoding="async"></div>
+      <div class="lib-body">
+        <h2>宝可梦：究极绿宝石 5.5<span class="cat-tag hack">改版</span></h2>
+        <p class="lib-meta">角色扮演 · GBA · 改版</p>
+        <p class="lib-desc">究极绿宝石改版 5.5 版本，内容量充足，适合喜欢挑战的玩家。</p>
+        <div class="lib-files">
+          <a class="btn btn-gold dl-btn" href="/files/ultimate-emerald-5.5.zip" download="ultimate-emerald-5.5.zip"><span>下载 · 5.5 版</span><small>10.99 MB</small></a>
+        </div>
+      </div>
+    </article>
+    <article class="lib-card" data-cat="hack" data-q="宝可梦：究极绿宝石（小智版） 改版 究极绿宝石 小智版 gba 宝可梦">
+      <div class="lib-cover"><img src="/covers/ultimate-emerald-satoshi.webp" alt="宝可梦：究极绿宝石（小智版） 封面" loading="lazy" width="800" height="500" decoding="async"><span class="score">9.8</span></div>
+      <div class="lib-body">
+        <h2>宝可梦：究极绿宝石（小智版）<span class="cat-tag hack">改版</span></h2>
+        <p class="lib-meta">角色扮演 · 32 MB · 2026</p>
+        <p class="lib-desc">以小智为主角的究极绿宝石改版，人气很高，适合喜欢动画剧情的玩家。</p>
+        <div class="lib-files">
+          <a class="btn btn-gold dl-btn" href="/files/ultimate-emerald-satoshi.zip" download="ultimate-emerald-satoshi.zip"><span>下载 · 小智版</span><small>9.30 MB</small></a>
+        </div>
+      </div>
+    </article>
+    <article class="lib-card" data-cat="hack" data-q="宝可梦：漆黑的魅影 改版 漆黑的魅影 bw dp 官译 gba 宝可梦">
+      <div class="lib-cover"><img src="/covers/pitchblack.webp" alt="宝可梦：漆黑的魅影 封面" loading="lazy" width="800" height="500" decoding="async"><span class="score">9.6</span></div>
+      <div class="lib-body">
+        <h2>宝可梦：漆黑的魅影<span class="cat-tag hack">改版</span></h2>
+        <p class="lib-meta">角色扮演 · 32 MB · 2026</p>
+        <p class="lib-desc">经典 GBA 改版，提供 5.0EX+BW 与 5.0EX+DP 两个官译版本，可任选下载。</p>
+        <div class="lib-files">
+          <button type="button" class="btn btn-gold dl-btn dl-toggle" aria-expanded="false" aria-controls="pbVersions"><span>下载 · 漆黑的魅影</span><small>2 个版本 <i class="arrow" aria-hidden="true">▾</i></small></button>
+          <div class="dl-sub" id="pbVersions" hidden>
+            <a class="btn btn-gold dl-btn" href="/files/pitchblack-5.0ex-bw.zip" download="pitchblack-5.0ex-bw.zip"><span>下载 · 5.0EX+BW 官译</span><small>7.79 MB</small></a>
+            <a class="btn btn-gold dl-btn" href="/files/pitchblack-5.0ex-dp.zip" download="pitchblack-5.0ex-dp.zip"><span>下载 · 5.0EX+DP 官译</span><small>7.79 MB</small></a>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="lib-card" data-cat="official" data-q="宝可梦：红宝石 正作 红宝石 gba 宝可梦">
+      <div class="lib-cover"><img src="/covers/ruby.webp" alt="宝可梦：红宝石 封面" loading="lazy" width="800" height="500" decoding="async"><span class="score">9.2</span></div>
+      <div class="lib-body">
+        <h2>宝可梦：红宝石<span class="cat-tag">正作</span></h2>
+        <p class="lib-meta">角色扮演 · 16 MB · 2002</p>
+        <p class="lib-desc">GBA 第三世代作品，丰缘地区冒险的开端，本站提供 J 版（日文原版）。</p>
+        <div class="lib-files">
+          <a class="btn btn-gold dl-btn" href="/files/ruby-jp.zip" download="ruby-jp.zip"><span>下载 · J 版</span><small>4.92 MB</small></a>
+        </div>
+      </div>
+    </article>
+    <article class="lib-card" data-cat="official" data-q="宝可梦：蓝宝石 正作 蓝宝石 gba 宝可梦">
+      <div class="lib-cover"><img src="/covers/sapphire.webp" alt="宝可梦：蓝宝石 封面" loading="lazy" width="800" height="500" decoding="async"><span class="score">9.1</span></div>
+      <div class="lib-body">
+        <h2>宝可梦：蓝宝石<span class="cat-tag">正作</span></h2>
+        <p class="lib-meta">角色扮演 · 16 MB · 2002</p>
+        <p class="lib-desc">与红宝石对应的版本，收录盖欧卡相关剧情，本站提供 J 版（日文原版）。</p>
+        <div class="lib-files">
+          <a class="btn btn-gold dl-btn" href="/files/sapphire-jp.zip" download="sapphire-jp.zip"><span>下载 · J 版</span><small>4.91 MB</small></a>
+        </div>
+      </div>
+    </article>
+    <article class="lib-card" data-cat="official" data-q="宝可梦：绿宝石 正作 绿宝石 gba 宝可梦">
+      <div class="lib-cover"><img src="/covers/emerald.webp" alt="宝可梦：绿宝石 封面" loading="lazy" width="800" height="500" decoding="async"><span class="score">9.3</span></div>
+      <div class="lib-body">
+        <h2>宝可梦：绿宝石<span class="cat-tag">正作</span></h2>
+        <p class="lib-meta">角色扮演 · 16 MB · 2004</p>
+        <p class="lib-desc">红蓝宝石的强化版，收录烈空坐与对战开拓区内容，本站提供官译版。</p>
+        <div class="lib-files">
+          <a class="btn btn-gold dl-btn" href="/files/emerald-cn.zip" download="emerald-cn.zip"><span>下载 · 官译版</span><small>6.80 MB</small></a>
+        </div>
+      </div>
+    </article>
+    <article class="lib-card" data-cat="official" data-q="宝可梦：火红 正作 火红 gba 宝可梦">
+      <div class="lib-cover"><img src="/covers/firered.webp" alt="宝可梦：火红 封面" loading="lazy" width="800" height="500" decoding="async"><span class="score">9.5</span></div>
+      <div class="lib-body">
+        <h2>宝可梦：火红<span class="cat-tag">正作</span></h2>
+        <p class="lib-meta">角色扮演 · 16 MB · 2004</p>
+        <p class="lib-desc">初代红版的重制作品，收录七岛剧情，本站提供中文版。</p>
+        <div class="lib-files">
+          <a class="btn btn-gold dl-btn" href="/files/firered-cn.zip" download="firered-cn.zip"><span>下载 · 中文版</span><small>5.33 MB</small></a>
+        </div>
+      </div>
+    </article>
+    <article class="lib-card" data-cat="official" data-q="宝可梦：叶绿 正作 叶绿 gba 宝可梦">
+      <div class="lib-cover"><img src="/covers/leafgreen.webp" alt="宝可梦：叶绿 封面" loading="lazy" width="800" height="500" decoding="async"><span class="score">9.4</span></div>
+      <div class="lib-body">
+        <h2>宝可梦：叶绿<span class="cat-tag">正作</span></h2>
+        <p class="lib-meta">角色扮演 · 16 MB · 2004</p>
+        <p class="lib-desc">与火红同期发售的重制作品，本站提供中文版。</p>
+        <div class="lib-files">
+          <a class="btn btn-gold dl-btn" href="/files/leafgreen-cn.zip" download="leafgreen-cn.zip"><span>下载 · 中文版</span><small>5.33 MB</small></a>
+        </div>
+      </div>
+    </article>
+    <article class="lib-card" data-cat="hack" data-q="宝可梦：圣灰（汉化版） 改版 圣灰 汉化版 gba 宝可梦">
+      <div class="lib-cover"><img src="/covers/sacred-ash.webp" alt="宝可梦：圣灰（汉化版） 封面" loading="lazy" width="800" height="500" decoding="async"></div>
+      <div class="lib-body">
+        <h2>宝可梦：圣灰（汉化版）<span class="cat-tag hack">改版</span></h2>
+        <p class="lib-meta">角色扮演 · GBA · 改版</p>
+        <p class="lib-desc">以动画剧情为主线的改版作品，本站提供汉化版。</p>
+        <div class="lib-files">
+          <a class="btn btn-gold dl-btn" href="/files/sacred-ash-cn.zip" download="sacred-ash-cn.zip"><span>下载 · 汉化版</span><small>5.78 MB</small></a>
+        </div>
+      </div>
+    </article>
+        <article class="lib-card" data-cat="hack" data-q="宝可梦：天空之火（汉化版） 改版 天空之火 汉化版 gba 宝可梦">
+      <div class="lib-cover"><img src="/covers/sky-fire.webp" alt="宝可梦：天空之火（汉化版） 封面" loading="lazy" width="800" height="500" decoding="async"></div>
+      <div class="lib-body">
+        <h2>宝可梦：天空之火（汉化版）<span class="cat-tag hack">改版</span></h2>
+        <p class="lib-meta">角色扮演 · GBA · 改版</p>
+        <p class="lib-desc">宝可梦 GBA 改版作品「天空之火」，本站提供汉化版。</p>
+        <div class="lib-files">
+          <a class="btn btn-gold dl-btn" href="/files/sky-fire-cn.zip" download="sky-fire-cn.zip"><span>下载 · 汉化版</span><small>18.33 MB</small></a>
+        </div>
+      </div>
+    </article>
+    <article class="lib-card" data-cat="hack" data-q="宝可梦：盖亚（汉化版） 改版 盖亚 汉化版 gba 宝可梦">
+      <div class="lib-cover"><img src="/covers/gaia.webp" alt="宝可梦：盖亚（汉化版） 封面" loading="lazy" width="800" height="500" decoding="async"></div>
+      <div class="lib-body">
+        <h2>宝可梦：盖亚（汉化版）<span class="cat-tag hack">改版</span></h2>
+        <p class="lib-meta">角色扮演 · GBA · 改版</p>
+        <p class="lib-desc">宝可梦 GBA 改版作品「盖亚」，本站提供汉化版。</p>
+        <div class="lib-files">
+          <a class="btn btn-gold dl-btn" href="/files/gaia-cn.zip" download="gaia-cn.zip"><span>下载 · 汉化版</span><small>16.33 MB</small></a>
+        </div>
+      </div>
+    </article>
+    <article class="lib-card" data-cat="hack" data-q="宝可梦：紫光（汉化版） 改版 紫光 汉化版 gba 宝可梦">
+      <div class="lib-cover"><img src="/covers/ziguang.webp" alt="宝可梦：紫光（汉化版） 封面" loading="lazy" width="800" height="500" decoding="async"></div>
+      <div class="lib-body">
+        <h2>宝可梦：紫光（汉化版）<span class="cat-tag hack">改版</span></h2>
+        <p class="lib-meta">角色扮演 · GBA · 改版</p>
+        <p class="lib-desc">宝可梦 GBA 改版作品「紫光」，本站提供汉化版。</p>
+        <div class="lib-files">
+          <a class="btn btn-gold dl-btn" href="/files/ziguang-cn.zip" download="ziguang-cn.zip"><span>下载 · 汉化版</span><small>13.28 MB</small></a>
+        </div>
+      </div>
+    </article>
+    <article class="lib-card" data-cat="hack" data-q="宝可梦：解放（汉化版） 改版 解放 汉化版 gba 宝可梦">
+      <div class="lib-cover"><img src="/covers/jiefang.webp" alt="宝可梦：解放（汉化版） 封面" loading="lazy" width="800" height="500" decoding="async"></div>
+      <div class="lib-body">
+        <h2>宝可梦：解放（汉化版）<span class="cat-tag hack">改版</span></h2>
+        <p class="lib-meta">角色扮演 · GBA · 改版</p>
+        <p class="lib-desc">宝可梦 GBA 改版作品「解放」，本站提供汉化版。</p>
+        <div class="lib-files">
+          <a class="btn btn-gold dl-btn" href="/files/jiefang-cn.zip" download="jiefang-cn.zip"><span>下载 · 汉化版</span><small>18.58 MB</small></a>
+        </div>
+      </div>
+    </article>
+    <article class="lib-card" data-cat="hack" data-q="宝可梦：釉色（汉化版） 改版 釉色 汉化版 gba 宝可梦">
+      <div class="lib-cover"><img src="/covers/youse.webp" alt="宝可梦：釉色（汉化版） 封面" loading="lazy" width="800" height="500" decoding="async"></div>
+      <div class="lib-body">
+        <h2>宝可梦：釉色（汉化版）<span class="cat-tag hack">改版</span></h2>
+        <p class="lib-meta">角色扮演 · GBA · 改版</p>
+        <p class="lib-desc">宝可梦 GBA 改版作品「釉色」，本站提供汉化版。</p>
+        <div class="lib-files">
+          <a class="btn btn-gold dl-btn" href="/files/youse-cn.zip" download="youse-cn.zip"><span>下载 · 汉化版</span><small>7.96 MB</small></a>
+        </div>
+      </div>
+    </article>
+    <article class="lib-card" data-cat="hack" data-q="宝可梦：水银 改版 水银 汉化版 gba 宝可梦">
+      <div class="lib-cover"><img src="/covers/silver.webp" alt="宝可梦：水银 封面" loading="lazy" width="800" height="500" decoding="async"><span class="score">9.0</span></div>
+      <div class="lib-body">
+        <h2>宝可梦：水银<span class="cat-tag hack">改版</span></h2>
+        <p class="lib-meta">角色扮演 · 32 MB · 2026</p>
+        <p class="lib-desc">人气很高的 GBA 改版作品，本站现已提供汉化版下载。</p>
+        <div class="lib-files">
+          <a class="btn btn-gold dl-btn" href="/files/silver-cn.zip" download="silver-cn.zip"><span>下载 · 汉化版</span><small>6.10 MB</small></a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="lib-empty" id="libEmpty" hidden>没有找到匹配的游戏，换个关键词或切换分类试试。</div>
+
+  <p class="lib-note">提示：下载得到 zip 压缩包，均无解压密码，解压后使用 GBA 模拟器打开 .gba 文件即可；还没有模拟器？前往 <a href="./#emulator">模拟器下载专区</a>。详细步骤见 <a href="download-guide">下载说明</a>；链接失效请到 <a href="report">失效举报</a> 页反馈或加 QQ 群 644898966。</p>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>© 2026 水溅跃研究所 SPLASH INSTITUTE · 本站资源均收集于互联网，仅供学习交流，请于 24 小时内删除</span>
+    <nav class="foot-nav">
+      <a href="download-guide">下载说明</a>
+      <a href="report">失效举报</a>
+      <a href="submit">资源投稿</a>
+      <a href="contact">联系我们</a>
+      <a href="disclaimer">免责声明</a>
+      <a href="copyright">版权投诉</a>
+      <a href="terms">用户协议</a>
+      <a href="privacy">隐私政策</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#tabs .tab'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#libGrid .lib-card'));
+  var input = document.getElementById('libSearch');
+  var empty = document.getElementById('libEmpty');
+  var curCat = 'all';
+  cards.forEach(function(c){ c._q = c.getAttribute('data-q') || c.textContent.toLowerCase(); });
+  function apply(){
+    var q = input ? input.value.trim().toLowerCase() : '';
+    var shown = 0;
+    cards.forEach(function(c){
+      var okCat = curCat === 'all' || c.getAttribute('data-cat') === curCat;
+      var okQ = !q || c._q.indexOf(q) > -1;
+      var ok = okCat && okQ;
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    if (empty) empty.hidden = shown !== 0;
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      curCat = t.getAttribute('data-cat');
+      apply();
+    });
+  });
+  if (input){
+    input.addEventListener('input', apply);
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Escape'){ input.value = ''; apply(); input.blur(); }
+    });
+  }
+
+  /* 多版本下载：点击主按钮展开 / 收起各版本下载按钮 */
+  var toggles = Array.prototype.slice.call(document.querySelectorAll('.dl-toggle'));
+  toggles.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!target) return;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      target.hidden = open;
+    });
+  });
+})();
+</script>
+<script src="/consent.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script src="/menu.js" defer></script>
+</body>
+</html>
