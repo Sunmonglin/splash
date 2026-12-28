@@ -54,8 +54,10 @@ img{max-width:100%}
 .ticker{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
 .tag{flex:none;background:var(--pink);color:#ffffff;font-weight:900;font-size:10px;letter-spacing:.18em;padding:3px 7px}
 .ticker-mask{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#2b1414 4%,#2b1414 96%,transparent)}
-.ticker-run{display:inline-block;white-space:nowrap;animation:marquee 34s linear infinite;color:#4f3434}
+.ticker-run{display:inline-block;white-space:nowrap;animation:marquee 56s linear infinite;color:#4f3434}
+.ticker-run:hover{animation-play-state:paused}
 .ticker-run b{color:var(--gold);font-weight:400}
+.ticker-run i{font-style:normal;color:var(--pink);font-weight:700}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .toplinks{display:flex;gap:16px;flex:none}
 .toplinks a{text-decoration:none;color:#6b4d4d}
@@ -181,6 +183,7 @@ img{max-width:100%}
 .feat-arrow:focus-visible,.feat-dot:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
   .feat-track{transition:none}
+  .ticker-run{animation:none}
 }
 
 /* ============ 加入我们 ============ */
@@ -534,11 +537,14 @@ img{max-width:100%}
       <span class="tag">公告</span>
       <div class="ticker-mask">
         <div class="ticker-run">
-          <b>【宝可梦GBA游戏珍藏馆】</b> 精灵训练、道馆挑战、全国图鉴完整收录！宝可梦红/蓝/绿宝石合集、火红叶绿珍藏版一键获取。高速直链+网盘下载，随时重温童年冒险—— 收集、对战、进化，掌机乐趣永不褪色 &nbsp;·&nbsp;
-          <b>经典重温</b> 红宝石/蓝宝石/绿宝石全系列收录，火红/叶绿珍藏版开放下载 &nbsp;·&nbsp;
-          <b>完整图鉴</b> 全国图鉴100%收录，图鉴系统完整可用，训练师必备工具 &nbsp;·&nbsp;
-          <b>【宝可梦GBA游戏珍藏馆】</b> 精灵训练、道馆挑战、全国图鉴完整收录！宝可梦红/蓝/绿宝石合集、火红叶绿珍藏版一键获取。高速直链+网盘下载，随时重温童年冒险—— 收集、对战、进化，掌机乐趣永不褪色 &nbsp;·&nbsp;
-          <b>经典重温</b> 红宝石/蓝宝石/绿宝石全系列收录，火红/叶绿珍藏版开放下载
+          <b>【本周主打】</b> 左右滑动切换 4 款：<i>究极绿宝石 5.5</i> / <i>漆黑的魅影 5.0EX+BW</i> / <i>圣灰 汉化版</i>（12-28 更新）/ <i>旷野绿宝石</i> 新作企划 &nbsp;·&nbsp;
+          <b>【加入我们】</b> 基于《绿宝石》GBA 融合《旷野之息》开发的 GBA 新游戏「<i>宝可梦：旷野绿宝石</i>」招募中 · QQ 群 644898966 &nbsp;·&nbsp;
+          <b>【游戏库】</b> 16 份直链 · 15 款作品：红蓝绿宝石、火红叶绿正作全收录，更有究极绿宝石、漆黑的魅影、圣灰、水银、紫光、解放、天空之火、盖亚、釉色等改版汉化 &nbsp;·&nbsp;
+          <b>【模拟器】</b> mGBA / VBA-M（PC）· My Boy! / GBA.emu（安卓）共 4 款同步提供 &nbsp;·&nbsp;
+          <b>【本周主打】</b> 左右滑动切换 4 款：<i>究极绿宝石 5.5</i> / <i>漆黑的魅影 5.0EX+BW</i> / <i>圣灰 汉化版</i>（12-28 更新）/ <i>旷野绿宝石</i> 新作企划 &nbsp;·&nbsp;
+          <b>【加入我们】</b> 基于《绿宝石》GBA 融合《旷野之息》开发的 GBA 新游戏「<i>宝可梦：旷野绿宝石</i>」招募中 · QQ 群 644898966 &nbsp;·&nbsp;
+          <b>【游戏库】</b> 16 份直链 · 15 款作品：红蓝绿宝石、火红叶绿正作全收录，更有究极绿宝石、漆黑的魅影、圣灰、水银、紫光、解放、天空之火、盖亚、釉色等改版汉化 &nbsp;·&nbsp;
+          <b>【模拟器】</b> mGBA / VBA-M（PC）· My Boy! / GBA.emu（安卓）共 4 款同步提供 &nbsp;·&nbsp;
         </div>
       </div>
     </div>
