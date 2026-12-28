@@ -141,13 +141,16 @@ img{max-width:100%}
 .more{color:var(--gold);text-decoration:none;font-size:12.5px;letter-spacing:.05em;white-space:nowrap}
 .more:hover{text-decoration:underline}
 
-/* ============ 本周主打 ============ */
+/* ============ 本周主打（左右滑动） ============ */
 .feat{padding-bottom:0}
-.feat-card{position:relative;display:grid;grid-template-columns:1.15fr 1fr;border:2px solid var(--line2);
+.feat-card{position:relative;border:2px solid var(--line2);
   background:linear-gradient(90deg,#fff1ed 0%,#fff7f4 60%,#fff1ed 100%);
   box-shadow:10px 10px 0 rgba(180,40,35,.22);overflow:hidden}
-.feat-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pink)}
-.feat-body{padding:34px 38px 32px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.feat-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pink);z-index:4;pointer-events:none}
+.feat-viewport{overflow:hidden;touch-action:pan-y}
+.feat-track{display:flex;transition:transform .5s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.feat-slide{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:1.15fr 1fr}
+.feat-body{padding:34px 38px 32px;display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0}
 .feat-tag{align-self:flex-start;background:var(--pink);color:#ffffff;font-weight:900;font-size:10px;letter-spacing:.2em;padding:3px 8px}
 .feat-body h3{margin:0;font-size:30px;letter-spacing:.02em;text-shadow:3px 3px 0 #f0c0b8}
 .feat-body p{margin:0;color:#4f3434;font-size:13.5px;line-height:1.85;max-width:460px}
@@ -155,11 +158,61 @@ img{max-width:100%}
 .chip{font-size:11px;color:#b91c1c;border:1px solid #d99a90;padding:2px 8px;background:#fff1ed}
 .feat-meta{display:flex;gap:18px;flex-wrap:wrap;font:12px var(--mono);color:#6b4d4d}
 .feat-meta b{color:var(--gold)}
-.feat-btns{display:flex;gap:12px;margin-top:4px}
-.feat-art{position:relative;min-height:320px;border-left:2px solid var(--line2)}
+.feat-btns{display:flex;gap:12px;margin-top:4px;flex-wrap:wrap}
+.feat-art{position:relative;min-height:340px;border-left:2px solid var(--line2);overflow:hidden}
 .feat-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.feat-art.smooth img{image-rendering:auto}
 .feat-score{position:absolute;right:18px;bottom:18px;z-index:2;background:var(--gold);color:#ffffff;
   font:900 20px/1 var(--mono);padding:8px 10px;box-shadow:4px 4px 0 rgba(180,40,35,.25)}
+.feat-ctrl{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-top:18px}
+.feat-dots{display:flex;align-items:center;gap:8px}
+.feat-dot{width:22px;height:8px;padding:0;border:0;border-radius:0;background:#ecc4bd;cursor:pointer;
+  box-shadow:inset 0 0 0 1px rgba(185,28,28,.18);transition:width .25s,background .25s}
+.feat-dot:hover{background:#d99a90}
+.feat-dot.on{width:38px;background:var(--pink)}
+.feat-count{font:12px/1 var(--mono);color:#6b4d4d;letter-spacing:.06em}
+.feat-hint{font-size:11.5px;color:#876868;margin-left:auto}
+.feat-arrows{display:flex;gap:8px}
+.feat-arrow{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0 0 3px;
+  border:2px solid var(--line2);background:#fff7f4;color:var(--pink);font:900 20px/1 var(--mono);cursor:pointer;
+  box-shadow:3px 3px 0 rgba(180,40,35,.22);transition:background .15s,color .15s,border-color .15s,transform .08s,box-shadow .08s}
+.feat-arrow:hover{background:var(--pink);border-color:var(--pink);color:#ffffff}
+.feat-arrow:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(180,40,35,.22)}
+.feat-arrow:focus-visible,.feat-dot:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  .feat-track{transition:none}
+}
+
+/* ============ 加入我们 ============ */
+.join{padding-bottom:0}
+.join-card{position:relative;margin-top:24px;border:2px solid var(--line2);background:var(--panel);
+  box-shadow:10px 10px 0 rgba(180,40,35,.22);overflow:hidden}
+.join-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--pink);z-index:2}
+.join-hero{position:relative;display:flex;justify-content:center;overflow:hidden;line-height:0;border-bottom:2px solid var(--line2);
+  background:
+    radial-gradient(520px 300px at 16% 28%,rgba(246,211,101,.16),transparent 70%),
+    radial-gradient(560px 320px at 84% 72%,rgba(127,208,160,.14),transparent 70%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px),
+    #101b2d}
+.join-hero img{display:block;width:auto;max-width:100%;height:auto;max-height:520px}
+.join-badge{position:absolute;left:18px;top:18px;z-index:1;background:rgba(255,247,244,.94);border:1px solid var(--line2);
+  color:#b91c1c;font:10px/1 var(--mono);letter-spacing:.12em;padding:6px 9px;line-height:1.2}
+.join-body{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;padding:30px 34px 32px;align-items:start}
+.join-copy{display:flex;flex-direction:column;gap:12px;min-width:0}
+.join-body h3{margin:0;font-size:28px;letter-spacing:.02em;text-shadow:3px 3px 0 #f0c0b8;display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.join-body h3 small{font:700 12px var(--mono);letter-spacing:.08em;color:var(--gold);text-shadow:none;text-transform:uppercase}
+.join-lead{margin:0;font-weight:700;color:#b91c1c;font-size:14.5px}
+.join-copy > p:not(.join-lead){margin:0;color:#4f3434;font-size:13.5px;line-height:1.85;max-width:640px}
+.join-side{border-left:2px dashed #f0c8c1;padding-left:26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.join-side h4{margin:0;font:11px var(--mono);letter-spacing:.16em;color:var(--dim)}
+.join-roles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.join-roles li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#4f3434;background:#fff1ed;border:1px solid #e9b9b0;padding:7px 10px}
+.join-roles li::before{content:"";width:6px;height:6px;background:var(--pink);flex:none}
+.join-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
+.join-cta .btn{font-size:12.5px;padding:10px 14px}
+.join-tip{margin:0;font-size:11.5px;color:#7a5b5b;line-height:1.7}
+.join-tip a{color:var(--gold);text-decoration:none}
+.join-tip a:hover{text-decoration:underline}
 
 /* ============ 平台标签 ============ */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 26px}
@@ -357,8 +410,11 @@ img{max-width:100%}
   .duo{grid-template-columns:minmax(0,1fr)}
   .stats-in{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stat:nth-child(3){border-left:0;padding-left:0}
-  .feat-card{grid-template-columns:minmax(0,1fr)}
+  .feat-slide{grid-template-columns:minmax(0,1fr)}
   .feat-art{min-height:200px;border-left:0;border-top:2px solid var(--line2);order:-1}
+  .join-hero img{max-height:460px}
+  .join-body{grid-template-columns:minmax(0,1fr);gap:20px}
+  .join-side{border-left:0;border-top:2px dashed #f0c8c1;padding-left:0;padding-top:18px}
   .comm{grid-template-columns:1fr 1fr}
   .foot-in{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px}
   .foot-brand{grid-column:1/-1}
@@ -401,6 +457,13 @@ img{max-width:100%}
   .feat-art{min-height:0;aspect-ratio:16/10}
   .feat-meta{gap:8px 14px;font-size:11.5px}
   .feat-btns{flex-wrap:wrap}
+  .feat-hint{display:none}
+  .feat-arrow{width:34px;height:34px;font-size:18px}
+  .join-hero img{width:100%;max-height:none}
+  .join-badge{left:12px;top:12px}
+  .join-body{padding:22px 18px 24px;gap:18px}
+  .join-body h3{font-size:22px}
+  .join-copy > p:not(.join-lead){font-size:13px;line-height:1.8}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .card h3{font-size:13px;margin:10px 10px 2px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35;min-height:2.7em}
   .card-meta{margin:0 10px 8px;font-size:10.5px;gap:5px}
@@ -461,6 +524,7 @@ img{max-width:100%}
       <a href="direct">直链下载</a>
       <a href="#emulator">模拟器</a>
       <a href="community">社区</a>
+      <a href="#join">加入我们</a>
       <a href="#about">关于</a>
     </nav>
     <div class="hdr-right">
@@ -526,33 +590,175 @@ img{max-width:100%}
   </div>
 </section>
 
-<!-- 本周主打 -->
-<section class="sec feat wrap">
+<!-- 本周主打（左右滑动轮播） -->
+<section class="sec feat wrap" id="featured" aria-roledescription="carousel" aria-label="本周主打游戏">
   <div class="feat-card">
-    <div class="feat-body">
-      <span class="feat-tag">本周主打 · GBA 神作</span>
-      <h3>宝可梦：究极绿宝石</h3>
-      <p>丰缘地区的全新篇章——历代御三家、Mega 进化、Z 招式与究极异兽悉数登场。从真新镇出发，
-         挑战道馆、集齐全国图鉴，在完整收录的宝可梦世界里，写下属于你的冠军传说。</p>
-      <ul class="feat-chips">
-        <li class="chip">角色扮演</li>
-        <li class="chip">收集养成</li>
-        <li class="chip">改版神作</li>
-        <li class="chip">官方中文</li>
-      </ul>
-      <div class="feat-meta">
-        <span>平台 <b>GBA · 模拟器</b></span>
-        <span>大小 <b>32 MB</b></span>
-        <span>更新 <b>2026-12-20</b></span>
-      </div>
-      <div class="feat-btns">
-        <a class="btn btn-gold" href="/files/ultimate-emerald-5.5.zip" download="ultimate-emerald-5.5.zip">立即下载 ↓</a>
-        <a class="btn btn-line" href="#direct">查看全部直链</a>
+    <div class="feat-viewport" id="featViewport">
+      <div class="feat-track" id="featTrack">
+        <article class="feat-slide" data-name="宝可梦：究极绿宝石">
+          <div class="feat-body">
+            <span class="feat-tag">本周主打 · GBA 神作</span>
+            <h3>宝可梦：究极绿宝石</h3>
+            <p>丰缘地区的全新篇章——历代御三家、Mega 进化、Z 招式与究极异兽悉数登场。从真新镇出发，
+               挑战道馆、集齐全国图鉴，在完整收录的宝可梦世界里，写下属于你的冠军传说。</p>
+            <ul class="feat-chips">
+              <li class="chip">角色扮演</li>
+              <li class="chip">收集养成</li>
+              <li class="chip">改版神作</li>
+              <li class="chip">官方中文</li>
+            </ul>
+            <div class="feat-meta">
+              <span>平台 <b>GBA · 模拟器</b></span>
+              <span>大小 <b>32 MB</b></span>
+              <span>更新 <b>2026-12-20</b></span>
+            </div>
+            <div class="feat-btns">
+              <a class="btn btn-gold" href="/files/ultimate-emerald-5.5.zip" download="ultimate-emerald-5.5.zip">立即下载 ↓</a>
+              <a class="btn btn-line" href="#direct">查看全部直链</a>
+            </div>
+          </div>
+          <div class="feat-art">
+            <img src="/covers/ultimate-emerald-5.5.webp" alt="宝可梦：究极绿宝石 封面" width="800" height="500" decoding="async">
+            <span class="feat-score">9.8</span>
+          </div>
+        </article>
+        <article class="feat-slide" data-name="宝可梦：漆黑的魅影">
+          <div class="feat-body">
+            <span class="feat-tag">经典改版 · 官译双版本</span>
+            <h3>宝可梦：漆黑的魅影</h3>
+            <p>GBA 改版的里程碑之作——全新剧情、反转世界与完整全国图鉴，5.0EX+BW 与 5.0EX+DP 两个官译版本任你选择，
+               二周目内容同样充实，值得反复回味。</p>
+            <ul class="feat-chips">
+              <li class="chip">角色扮演</li>
+              <li class="chip">收集养成</li>
+              <li class="chip">经典改版</li>
+              <li class="chip">官译版本</li>
+            </ul>
+            <div class="feat-meta">
+              <span>平台 <b>GBA · 模拟器</b></span>
+              <span>大小 <b>7.79 MB</b></span>
+              <span>版本 <b>5.0EX+BW · DP</b></span>
+            </div>
+            <div class="feat-btns">
+              <a class="btn btn-gold" href="/files/pitchblack-5.0ex-bw.zip" download="pitchblack-5.0ex-bw.zip">立即下载 ↓</a>
+              <a class="btn btn-line" href="#direct">查看全部直链</a>
+            </div>
+          </div>
+          <div class="feat-art">
+            <img src="/covers/pitchblack.webp" alt="宝可梦：漆黑的魅影 封面" width="800" height="500" decoding="async">
+            <span class="feat-score">9.6</span>
+          </div>
+        </article>
+        <article class="feat-slide" data-name="宝可梦：圣灰">
+          <div class="feat-body">
+            <span class="feat-tag">本周更新 · 汉化版</span>
+            <h3>宝可梦：圣灰</h3>
+            <p>以动画剧情为主线的经典改版，跟随小智与皮卡丘的脚步重走冒险旅程。本周已更新汉化版游戏文件与全新标题封面，
+               欢迎下载体验。</p>
+            <ul class="feat-chips">
+              <li class="chip">角色扮演</li>
+              <li class="chip">收集养成</li>
+              <li class="chip">剧情改版</li>
+              <li class="chip">汉化版</li>
+            </ul>
+            <div class="feat-meta">
+              <span>平台 <b>GBA · 模拟器</b></span>
+              <span>大小 <b>5.79 MB</b></span>
+              <span>更新 <b>2026-12-28</b></span>
+            </div>
+            <div class="feat-btns">
+              <a class="btn btn-gold" href="/files/sacred-ash-cn.zip" download="sacred-ash-cn.zip">立即下载 ↓</a>
+              <a class="btn btn-line" href="#direct">查看全部直链</a>
+            </div>
+          </div>
+          <div class="feat-art">
+            <img src="/covers/sacred-ash.webp?v=2" alt="宝可梦：圣灰 封面" width="800" height="500" decoding="async">
+            <span class="feat-score">9.1</span>
+          </div>
+        </article>
+        <article class="feat-slide" data-name="宝可梦：旷野绿宝石">
+          <div class="feat-body">
+            <span class="feat-tag">新作企划 · 同人自制</span>
+            <h3>宝可梦：旷野绿宝石</h3>
+            <p>基于《宝可梦 绿宝石》GBA 融合《塞尔达传说：旷野之息》玩法开发的 GBA 新游戏——开放大世界、奔跑与滑翔探索、
+               全新冒险正在制作中，欢迎加入我们一起完成它。</p>
+            <ul class="feat-chips">
+              <li class="chip">开放世界</li>
+              <li class="chip">滑翔探索</li>
+              <li class="chip">融合玩法</li>
+              <li class="chip">同人自制</li>
+            </ul>
+            <div class="feat-meta">
+              <span>平台 <b>GBA · 新作企划</b></span>
+              <span>进度 <b>开发中</b></span>
+              <span>名称 <b>Emerald Wilderness</b></span>
+            </div>
+            <div class="feat-btns">
+              <a class="btn btn-gold" href="#join">加入我们 →</a>
+              <a class="btn btn-line" href="contact">联系我们</a>
+            </div>
+          </div>
+          <div class="feat-art smooth">
+            <img src="/img/wild-emerald.webp" alt="宝可梦：旷野绿宝石 标题画面" width="1600" height="1069" decoding="async">
+            <span class="feat-score">NEW</span>
+          </div>
+        </article>
       </div>
     </div>
-    <div class="feat-art">
-      <img src="/covers/ultimate-emerald-5.5.webp" alt="宝可梦：究极绿宝石 封面" width="800" height="500" loading="lazy" decoding="async">
-      <span class="feat-score">9.8</span>
+  </div>
+  <div class="feat-ctrl">
+    <div class="feat-dots" id="featDots" role="group" aria-label="选择主打游戏"></div>
+    <span class="feat-count" id="featCount" aria-live="polite">1 / 4</span>
+    <span class="feat-hint">左右滑动 · 切换本周主打</span>
+    <div class="feat-arrows">
+      <button type="button" class="feat-arrow" id="featPrev" aria-label="上一款主打游戏" title="上一款">‹</button>
+      <button type="button" class="feat-arrow" id="featNext" aria-label="下一款主打游戏" title="下一款">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- 加入我们 -->
+<section class="sec wrap join" id="join">
+  <div class="sec-head">
+    <div>
+      <h2><i class="px"></i>加入我们</h2>
+      <p class="sec-sub">一起打造基于《绿宝石》GBA 融合《旷野之息》开发的 GBA 新游戏 · 宝可梦：旷野绿宝石</p>
+    </div>
+    <a class="more" href="contact">联系团队 →</a>
+  </div>
+  <div class="join-card">
+    <div class="join-hero">
+      <img src="/img/wild-emerald.webp" alt="宝可梦：旷野绿宝石 · Emerald Wilderness 标题画面" width="1600" height="1069" loading="lazy" decoding="async">
+      <span class="join-badge">FAN GAME PROJECT · 2025</span>
+    </div>
+    <div class="join-body">
+      <div class="join-copy">
+        <span class="feat-tag">加入我们 · 同人企划招募</span>
+        <h3>宝可梦：旷野绿宝石 <small>Emerald Wilderness</small></h3>
+        <p class="join-lead">基于《绿宝石》GBA 融合《旷野之息》开发的 GBA 新游戏</p>
+        <p>把丰缘的经典冒险带进开放大世界：在草原与山丘间奔跑、攀爬，展开滑翔斗篷越过湖泊与峡谷，用全新的方式探索每一寸地图。
+           这是一款由爱好者共同制作的非盈利同人 GBA 新作，目前正在开发中，期待你的加入。</p>
+        <ul class="feat-chips">
+          <li class="chip">开放世界</li>
+          <li class="chip">滑翔探索</li>
+          <li class="chip">融合玩法</li>
+          <li class="chip">同人自制</li>
+        </ul>
+      </div>
+      <aside class="join-side">
+        <h4>招募方向</h4>
+        <ul class="join-roles">
+          <li>程序 / 脚本</li>
+          <li>像素美术</li>
+          <li>剧情 / 文案</li>
+          <li>测试 / 翻译</li>
+        </ul>
+        <div class="join-cta">
+          <button type="button" class="btn btn-gold" data-copy-qq>加入 QQ 群 · 644898966</button>
+          <a class="btn btn-line" href="submit">投稿 / 联系团队</a>
+        </div>
+        <p class="join-tip">点击按钮复制群号；也可以前往 <a href="contact">联系我们</a> 或 <a href="submit">资源投稿</a> 页面留言。</p>
+      </aside>
     </div>
   </div>
 </section>
@@ -803,7 +1009,7 @@ img{max-width:100%}
     <div class="foot-brand">
       <div class="foot-brand-top">
         <img src="/img/logo.webp" alt="水溅跃研究所" width="360" height="128" loading="lazy" decoding="async">
-        <button type="button" class="qq-group" id="qqGroup" title="点击复制 QQ 群号"><span class="qq-ico">Q</span>QQ 交流群 <b>644898966</b></button>
+        <button type="button" class="qq-group" id="qqGroup" data-copy-qq title="点击复制 QQ 群号"><span class="qq-ico">Q</span>QQ 交流群 <b>644898966</b></button>
       </div>
       <p>水溅跃研究所专注宝可梦GBA经典游戏分享，收录红/蓝/绿宝石、火红/叶绿等作品，重温童年冒险。</p>
     </div>
@@ -990,8 +1196,9 @@ img{max-width:100%}
   $('#dlClose').addEventListener('click', closeDl);
   dlMask.addEventListener('click', function(e){ if (e.target === dlMask) closeDl(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && dlMask.classList.contains('on')) closeDl(); });
-  var qqGroup = $('#qqGroup');
-  qqGroup && qqGroup.addEventListener('click', function(){ copyText('644898966', 'QQ 群号'); });
+  $$('[data-copy-qq]').forEach(function(el){
+    el.addEventListener('click', function(){ copyText('644898966', 'QQ 群号'); });
+  });
   cards.forEach(function(c){
     c.addEventListener('click', function(){
       var h3 = c.querySelector('h3');
@@ -1181,6 +1388,111 @@ img{max-width:100%}
       e.preventDefault(); input.focus();
     }
   });
+
+  /* 本周主打：左右滑动轮播（按钮 / 圆点 / 触摸滑动 / 键盘 / 自动播放） */
+  (function(){
+    var feat = $('#featured');
+    var track = $('#featTrack');
+    if (!feat || !track) return;
+    var viewport = $('#featViewport');
+    var slides = $$('.feat-slide', feat);
+    var dotsBox = $('#featDots');
+    var countEl = $('#featCount');
+    var prevBtn = $('#featPrev');
+    var nextBtn = $('#featNext');
+    if (!slides.length) return;
+    var idx = 0, timer = null, hovered = false, focused = false;
+    var AUTO_MS = 7000;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    slides.forEach(function(s, i){
+      s.setAttribute('role', 'group');
+      s.setAttribute('aria-roledescription', 'slide');
+      s.setAttribute('aria-label', (i + 1) + ' / ' + slides.length + ' ' + (s.dataset.name || ''));
+    });
+    if (dotsBox){
+      slides.forEach(function(s, i){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'feat-dot';
+        b.setAttribute('aria-label', '切换到第 ' + (i + 1) + ' 款：' + (s.dataset.name || '主打游戏'));
+        b.addEventListener('click', function(){ go(i, true); });
+        dotsBox.appendChild(b);
+      });
+    }
+    function render(){
+      track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+      slides.forEach(function(s, i){
+        var on = i === idx;
+        s.classList.toggle('on', on);
+        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+        if ('inert' in s) s.inert = !on;
+      });
+      if (dotsBox){
+        Array.prototype.forEach.call(dotsBox.children, function(d, i){
+          var on = i === idx;
+          d.classList.toggle('on', on);
+          if (on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+        });
+      }
+      if (countEl) countEl.textContent = (idx + 1) + ' / ' + slides.length;
+    }
+    function stopAuto(){
+      if (timer){ clearInterval(timer); timer = null; }
+    }
+    function startAuto(){
+      stopAuto();
+      if (reduceMotion || document.hidden || slides.length < 2) return;
+      timer = setInterval(function(){
+        if (!hovered && !focused) go(idx + 1, false);
+      }, AUTO_MS);
+    }
+    function go(i, user){
+      idx = (i + slides.length) % slides.length;
+      render();
+      if (user) startAuto();
+    }
+    prevBtn && prevBtn.addEventListener('click', function(){ go(idx - 1, true); });
+    nextBtn && nextBtn.addEventListener('click', function(){ go(idx + 1, true); });
+    feat.addEventListener('mouseenter', function(){ hovered = true; });
+    feat.addEventListener('mouseleave', function(){ hovered = false; });
+    feat.addEventListener('focusin', function(){ focused = true; });
+    feat.addEventListener('focusout', function(e){
+      if (!e.relatedTarget || !feat.contains(e.relatedTarget)) focused = false;
+    });
+    feat.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); go(idx - 1, true); }
+      else if (e.key === 'ArrowRight'){ e.preventDefault(); go(idx + 1, true); }
+    });
+    if (viewport){
+      var startX = 0, startY = 0, tracking = false, moved = false;
+      viewport.addEventListener('touchstart', function(e){
+        if (e.touches.length !== 1) return;
+        tracking = true; moved = false;
+        startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+      }, { passive: true });
+      viewport.addEventListener('touchmove', function(e){
+        if (!tracking || e.touches.length !== 1) return;
+        var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+        if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) moved = true;
+      }, { passive: true });
+      viewport.addEventListener('touchend', function(e){
+        if (!tracking) return;
+        tracking = false;
+        var t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        var dx = t.clientX - startX, dy = t.clientY - startY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2){
+          go(idx + (dx < 0 ? 1 : -1), true);
+        }
+      }, { passive: true });
+      viewport.addEventListener('touchcancel', function(){ tracking = false; });
+    }
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) stopAuto(); else startAuto();
+    });
+    render();
+    startAuto();
+  })();
 
   /* 回到顶部 */
   var brand = $('.brand');
