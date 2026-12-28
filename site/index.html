@@ -55,7 +55,6 @@ img{max-width:100%}
 .tag{flex:none;background:var(--pink);color:#ffffff;font-weight:900;font-size:10px;letter-spacing:.18em;padding:3px 7px}
 .ticker-mask{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#2b1414 4%,#2b1414 96%,transparent)}
 .ticker-run{display:inline-block;white-space:nowrap;animation:marquee 56s linear infinite;color:#4f3434}
-.ticker-run:hover{animation-play-state:paused}
 .ticker-run b{color:var(--gold);font-weight:400}
 .ticker-run i{font-style:normal;color:var(--pink);font-weight:700}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -183,7 +182,6 @@ img{max-width:100%}
 .feat-arrow:focus-visible,.feat-dot:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
   .feat-track{transition:none}
-  .ticker-run{animation:none}
 }
 
 /* ============ 加入我们 ============ */
